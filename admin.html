@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTRAL EXPO Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f5f0e5;color:#382719;margin:0;padding:20px}
+.container{max-width:850px;margin:auto}
+h1{color:#493321}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#493321;color:white;border:0;cursor:pointer}
+button.secondary{background:#526b3c}
+button.delete{background:#a83232}
+.hidden{display:none}
+.product{border-top:1px solid #ddd;padding:12px 0}
+small{color:#666}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>CENTRAL EXPO</h1>
+<p>Admin Dashboard</p>
+
+<section id="login" class="card">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Welcome, Admin</h2>
+<button class="delete" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>Add New Product</h2>
+<input id="name" placeholder="Product name" required>
+<select id="category">
+<option value="Tea">Tea</option>
+<option value="Coffee">Coffee</option>
+<option value="Spices">Spices</option>
+</select>
+<textarea id="description" placeholder="Product description"></textarea>
+<input id="price" type="number" step="0.01" placeholder="Price (SAR)">
+<input id="stock" type="number" placeholder="Stock quantity">
+<input id="sizes" placeholder="Pack sizes, e.g. 100g, 250g, 500g">
+<input id="image" type="url" placeholder="Product image URL (optional)">
+<button class="secondary" onclick="addProduct()">Add Product</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Manage Products</h2>
+<div id="products">Loading products...</div>
+</div>
+</section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zztzoseicobccuznxpfa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
+const ADMIN_EMAIL = "centralexpo@outlook.com";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function login(){
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  const msg = document.getElementById("loginMessage");
+  msg.textContent = "Signing in...";
+
+  if(email !== ADMIN_EMAIL){
+    msg.textContent = "This email is not authorized.";
+    return;
+  }
+
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if(error){
+    msg.textContent = error.message;
+    return;
+  }
+  await checkSession();
+}
+
+async function checkSession(){
+  const {data:{session}} = await db.auth.getSession();
+  if(session && session.user.email.toLowerCase() === ADMIN_EMAIL){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    loadProducts();
+  }else{
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }
+}
+
+async function logout(){
+  await db.auth.signOut();
+  checkSession();
+}
+
+async function addProduct(){
+  const msg = document.getElementById("message");
+  const name = document.getElementById("name").value.trim();
+  if(!name){
+    msg.textContent = "Please enter a product name.";
+    return;
+  }
+
+  const rawPrice = document.getElementById("price").value;
+  const rawStock = document.getElementById("stock").value;
+  const sizes = document.getElementById("sizes").value
+    .split(",").map(x=>x.trim()).filter(Boolean);
+
+  const product = {
+    name,
+    category: document.getElementById("category").value,
+    description: document.getElementById("description").value.trim(),
+    price: rawPrice === "" ? null : Number(rawPrice),
+    stock: rawStock === "" ? 0 : Number(rawStock),
+    sizes,
+    image_url: document.getElementById("image").value.trim() || null
+  };
+
+  const {error} = await db.from("products").insert(product);
+  if(error){
+    msg.textContent = "Error: " + error.message;
+    return;
+  }
+
+  msg.textContent = "Product added successfully!";
+  ["name","description","price","stock","sizes","image"].forEach(id=>{
+    document.getElementById(id).value = "";
+  });
+  loadProducts();
+}
+
+async function loadProducts(){
+  const area = document.getElementById("products");
+  area.textContent = "Loading...";
+
+  const {data,error} = await db.from("products")
+    .select("*").order("created_at",{ascending:false});
+
+  if(error){
+    area.textContent = "Could not load products: " + error.message;
+    return;
+  }
+  area.replaceChildren();
+
+  if(!data.length){
+    area.textContent = "No products added yet.";
+    return;
+  }
+
+  data.forEach(product=>{
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const title = document.createElement("strong");
+    title.textContent = product.name + " — " + product.category;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Price: " + (product.price ?? "Not set") +
+      " SAR | Stock: " + (product.stock ?? 0) +
+      " | Sizes: " + ((product.sizes || []).join(", ") || "Not set");
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Edit price and stock";
+    edit.onclick = ()=>editProduct(product);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Delete product";
+    del.onclick = ()=>deleteProduct(product.id,product.name);
+
+    item.append(title,details,edit,del);
+    area.appendChild(item);
+  });
+}
+
+async function editProduct(product){
+  const price = prompt("Enter new price in SAR:",product.price ?? "");
+  if(price === null) return;
+  const stock = prompt("Enter new stock quantity:",product.stock ?? 0);
+  if(stock === null) return;
+
+  if(price.trim() !== "" && (!Number.isFinite(Number(price)) || Number(price)<0)){
+    alert("Enter a valid price.");
+    return;
+  }
+  if(!Number.isInteger(Number(stock)) || Number(stock)<0){
+    alert("Enter a valid stock quantity.");
+    return;
+  }
+
+  const {error} = await db.from("products").update({
+    price: price.trim()==="" ? null : Number(price),
+    stock: Number(stock)
+  }).eq("id",product.id);
+
+  if(error) alert("Update failed: "+error.message);
+  else loadProducts();
+}
+
+async function deleteProduct(id,name){
+  if(!confirm("Delete "+name+"?")) return;
+  const {error} = await db.from("products").delete().eq("id",id);
+  if(error) alert("Delete failed: "+error.message);
+  else loadProducts();
+}
+
+checkSession();
+</script>
+</body>
+</html>
