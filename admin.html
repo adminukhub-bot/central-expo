@@ -16,9 +16,10 @@ button.secondary{background:#526b3c}
 button.delete{background:#a83232}
 .hidden{display:none}
 .product{border-top:1px solid #ddd;padding:12px 0}
-.product img{width:100px;height:100px;object-fit:cover;border-radius:8px}
+.product img{width:100px;height:100px;object-fit:contain;background:#f5f0e5;border-radius:8px;margin:4px}
 small{color:#666}
-#preview{max-width:180px;max-height:180px;display:none;margin:10px 0;border-radius:8px}
+.preview{display:flex;flex-wrap:wrap;gap:8px}
+.preview img{width:100px;height:100px;object-fit:contain;background:#f5f0e5;border-radius:8px}
 </style>
 </head>
 <body>
@@ -42,8 +43,7 @@ small{color:#666}
 
 <div class="card">
 <h2>Add New Product</h2>
-
-<input id="name" placeholder="Product name" required>
+<input id="name" placeholder="Product name">
 
 <select id="category">
 <option value="Tea">Tea</option>
@@ -54,16 +54,14 @@ small{color:#666}
 <textarea id="description" placeholder="Product description"></textarea>
 <input id="price" type="number" step="0.01" placeholder="Price (SAR)">
 <input id="stock" type="number" placeholder="Stock quantity">
-<input id="sizes" placeholder="Pack sizes, e.g. 100g, 250g, 500g">
+<input id="sizes" placeholder="Pack sizes: 100g, 250g, 500g, 1kg">
 
-<label for="imageFile"><b>Product Image</b></label>
-<input id="imageFile" type="file" accept="image/*">
-<small>Choose an image from your laptop or mobile gallery. Maximum size: 5 MB.</small>
-<img id="preview" alt="Image preview">
+<label><b>Choose Product Images</b></label>
+<input id="images" type="file" accept="image/*" multiple>
+<small>Select multiple photos from your laptop or mobile. Maximum 5 MB per photo.</small>
+<div id="preview" class="preview"></div>
 
-<input id="image" type="url" placeholder="Or paste an image URL (optional)">
-
-<button class="secondary" onclick="addProduct()">Add Product</button>
+<button class="secondary" onclick="addProduct()">Upload Images & Add Product</button>
 <p id="message"></p>
 </div>
 
@@ -78,52 +76,49 @@ small{color:#666}
 const SUPABASE_URL = "https://zztzoseicobccuznxpfa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
 const ADMIN_EMAIL = "centralexpo@outlook.com";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const imageFile = document.getElementById("imageFile");
-const preview = document.getElementById("preview");
+const imageInput = document.getElementById("images");
 
-imageFile.addEventListener("change", () => {
-  const file = imageFile.files[0];
-  if (!file) {
-    preview.style.display = "none";
-    preview.removeAttribute("src");
+imageInput.addEventListener("change", () => {
+  const preview = document.getElementById("preview");
+  preview.replaceChildren();
+
+  const files = Array.from(imageInput.files);
+
+  if(files.some(f => !f.type.startsWith("image/") || f.size > 5*1024*1024)){
+    alert("Please select image files only. Each image must be 5 MB or smaller.");
+    imageInput.value = "";
     return;
   }
 
-  if (!file.type.startsWith("image/")) {
-    alert("Please select an image file.");
-    imageFile.value = "";
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    alert("Image must be 5 MB or smaller.");
-    imageFile.value = "";
-    return;
-  }
-
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
+  files.forEach(file => {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = "Image preview";
+    preview.appendChild(img);
+  });
 });
 
 async function login(){
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
   const msg = document.getElementById("loginMessage");
-  msg.textContent = "Signing in...";
 
   if(email !== ADMIN_EMAIL){
     msg.textContent = "This email is not authorized.";
     return;
   }
 
+  msg.textContent = "Signing in...";
+
   const {error} = await db.auth.signInWithPassword({email,password});
+
   if(error){
     msg.textContent = error.message;
     return;
   }
+
   await checkSession();
 }
 
@@ -148,34 +143,33 @@ async function logout(){
 async function addProduct(){
   const msg = document.getElementById("message");
   const name = document.getElementById("name").value.trim();
-  const file = imageFile.files[0];
+  const files = Array.from(imageInput.files);
 
   if(!name){
     msg.textContent = "Please enter a product name.";
     return;
   }
 
-  if(file && file.size > 5 * 1024 * 1024){
-    msg.textContent = "Image must be 5 MB or smaller.";
+  if(files.some(f => !f.type.startsWith("image/") || f.size > 5*1024*1024)){
+    msg.textContent = "Each image must be an image file under 5 MB.";
     return;
   }
 
-  msg.textContent = "Saving product...";
+  msg.textContent = "Uploading images...";
 
-  let imageUrl = document.getElementById("image").value.trim() || null;
+  const imageUrls = [];
 
-  if(file){
-    msg.textContent = "Uploading image...";
+  for(let i=0; i<files.length; i++){
+    const file = files[i];
+    const ext = file.name.split(".").pop().toLowerCase();
+    const path = Date.now() + "-" + crypto.randomUUID() + "." + ext;
 
-    const extension = file.name.split(".").pop().toLowerCase();
-    const filePath = Date.now() + "-" + crypto.randomUUID() + "." + extension;
-
-    const {error: uploadError} = await db.storage
+    const {error:uploadError} = await db.storage
       .from("product-images")
-      .upload(filePath, file, {
-        cacheControl: "3600",
-        upsert: false,
-        contentType: file.type
+      .upload(path,file,{
+        contentType:file.type,
+        cacheControl:"3600",
+        upsert:false
       });
 
     if(uploadError){
@@ -185,9 +179,9 @@ async function addProduct(){
 
     const {data} = db.storage
       .from("product-images")
-      .getPublicUrl(filePath);
+      .getPublicUrl(path);
 
-    imageUrl = data.publicUrl;
+    imageUrls.push(data.publicUrl);
   }
 
   const rawPrice = document.getElementById("price").value;
@@ -198,15 +192,16 @@ async function addProduct(){
 
   const product = {
     name,
-    category: document.getElementById("category").value,
-    description: document.getElementById("description").value.trim(),
-    price: rawPrice === "" ? null : Number(rawPrice),
-    stock: rawStock === "" ? 0 : Number(rawStock),
+    category:document.getElementById("category").value,
+    description:document.getElementById("description").value.trim(),
+    price:rawPrice === "" ? null : Number(rawPrice),
+    stock:rawStock === "" ? 0 : Number(rawStock),
     sizes,
-    image_url: imageUrl
+    image_url:imageUrls[0] || null,
+    image_urls:imageUrls
   };
 
-  msg.textContent = "Adding product...";
+  msg.textContent = "Saving product...";
 
   const {error} = await db.from("products").insert(product);
 
@@ -215,22 +210,21 @@ async function addProduct(){
     return;
   }
 
-  msg.textContent = "Product and image added successfully!";
+  msg.textContent = "Product and " + imageUrls.length + " image(s) added successfully!";
 
-  ["name","description","price","stock","sizes","image"].forEach(id=>{
+  ["name","description","price","stock","sizes"].forEach(id=>{
     document.getElementById(id).value = "";
   });
 
-  imageFile.value = "";
-  preview.style.display = "none";
-  preview.removeAttribute("src");
+  imageInput.value = "";
+  document.getElementById("preview").replaceChildren();
 
   loadProducts();
 }
 
 async function loadProducts(){
   const area = document.getElementById("products");
-  area.textContent = "Loading...";
+  area.textContent = "Loading products...";
 
   const {data,error} = await db.from("products")
     .select("*").order("created_at",{ascending:false});
@@ -251,21 +245,24 @@ async function loadProducts(){
     const item = document.createElement("div");
     item.className = "product";
 
-    if(product.image_url){
+    const photos = Array.isArray(product.image_urls) && product.image_urls.length
+      ? product.image_urls
+      : (product.image_url ? [product.image_url] : []);
+
+    photos.forEach(url=>{
       const img = document.createElement("img");
-      img.src = product.image_url;
+      img.src = url;
       img.alt = product.name;
       item.appendChild(img);
-    }
+    });
 
-    const title = document.createElement("strong");
+    const title = document.createElement("p");
     title.textContent = product.name + " — " + product.category;
 
     const details = document.createElement("p");
     details.textContent =
       "Price: " + (product.price ?? "Not set") +
-      " SAR | Stock: " + (product.stock ?? 0) +
-      " | Sizes: " + ((product.sizes || []).join(", ") || "Not set");
+      " SAR | Stock: " + (product.stock ?? 0);
 
     const edit = document.createElement("button");
     edit.className = "secondary";
@@ -300,20 +297,20 @@ async function editProduct(product){
   }
 
   const {error} = await db.from("products").update({
-    price: price.trim()==="" ? null : Number(price),
-    stock: Number(stock)
+    price:price.trim()==="" ? null : Number(price),
+    stock:Number(stock)
   }).eq("id",product.id);
 
-  if(error) alert("Update failed: "+error.message);
+  if(error) alert("Update failed: " + error.message);
   else loadProducts();
 }
 
 async function deleteProduct(id,name){
-  if(!confirm("Delete "+name+"?")) return;
+  if(!confirm("Delete " + name + "?")) return;
 
   const {error} = await db.from("products").delete().eq("id",id);
 
-  if(error) alert("Delete failed: "+error.message);
+  if(error) alert("Delete failed: " + error.message);
   else loadProducts();
 }
 
