@@ -5,33 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CENTRAL EXPO | Premium Sri Lankan Products</title>
 <style>
-:root {
-  --brown:#352319;
-  --green:#315b3c;
-  --gold:#c6a45b;
-  --ivory:#faf7ef;
-}
+:root{--brown:#352319;--green:#315b3c;--gold:#c6a45b;--ivory:#faf7ef}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--ivory);color:var(--brown)}
 header{background:var(--brown);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:27px;font-weight:bold;letter-spacing:2px}
-header button,.btn{background:var(--gold);color:var(--brown);border:0;padding:11px 17px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#352319,#526b43);color:white}
+button,.btn{background:var(--gold);color:var(--brown);border:0;padding:12px 17px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#352319,#526b43);color:white}
 .hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}
 .hero p{font-size:18px;line-height:1.6}
 .section{padding:45px 6%;text-align:center}
 .section h2{font-size:30px}
 .categories{margin:22px 0}
-.categories button{margin:5px;padding:10px 18px;border:1px solid var(--green);border-radius:25px;background:white;color:var(--green);cursor:pointer}
+.categories button{margin:5px;padding:10px 18px;border:1px solid var(--green);border-radius:25px;background:white;color:var(--green)}
 .categories button.active{background:var(--green);color:white}
-#productList{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;text-align:left}
+#productList{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;text-align:left}
 .product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #00000012}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding:8px;background:#f3efe7}
 .gallery img{display:block;width:100%;height:auto;max-height:350px;object-fit:contain;background:white;border-radius:5px}
 .product-info{padding:17px}
 .product h3{margin:0 0 10px}
 .product p{line-height:1.5}
-.product .btn{display:inline-block;margin-top:8px}
+.product input,.product select{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:6px;font-size:15px;background:white}
+.order-button{display:block;text-align:center;background:var(--green);color:white;padding:13px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:12px}
 .about{background:#eee8da;padding:45px 8%;text-align:center;line-height:1.8}
 .contact{padding:45px 20px;text-align:center}
 footer{background:var(--brown);color:white;padding:22px;text-align:center}
@@ -41,44 +37,38 @@ footer{background:var(--brown);color:white;padding:22px;text-align:center}
 <body>
 
 <header>
-  <div class="logo">CENTRAL EXPO</div>
-  <button onclick="toggleLanguage()" id="languageButton">العربية</button>
+<div class="logo">CENTRAL EXPO</div>
+<button onclick="toggleLanguage()" id="languageButton">العربية</button>
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle">A Taste of Sri Lanka</h1>
-  <p id="heroText">Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia</p>
-  <a class="btn" href="#products" id="shopButton">Explore Products</a>
+<h1 id="heroTitle">A Taste of Sri Lanka</h1>
+<p id="heroText">Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia</p>
+<a class="btn" href="#products" id="shopButton">Explore Products</a>
 </section>
 
 <section class="section" id="products">
-  <h2 id="productTitle">Our Products</h2>
-  <div class="categories">
-    <button class="active" onclick="filterProducts('All',this)">All</button>
-    <button onclick="filterProducts('Tea',this)">Tea</button>
-    <button onclick="filterProducts('Coffee',this)">Coffee</button>
-    <button onclick="filterProducts('Spices',this)">Spices</button>
-  </div>
-  <p id="status">Loading products...</p>
-  <div id="productList"></div>
+<h2 id="productTitle">Our Products</h2>
+<div class="categories">
+<button class="active" onclick="filterProducts('All',this)" data-cat="All">All</button>
+<button onclick="filterProducts('Tea',this)" data-cat="Tea">Tea</button>
+<button onclick="filterProducts('Coffee',this)" data-cat="Coffee">Coffee</button>
+<button onclick="filterProducts('Spices',this)" data-cat="Spices">Spices</button>
+</div>
+<p id="status">Loading products...</p>
+<div id="productList"></div>
 </section>
 
 <section class="about">
-  <h2 id="aboutTitle">About CENTRAL EXPO</h2>
-  <p id="aboutText">
-    CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia,
-    bringing premium Sri Lankan tea, coffee and spices to customers
-    through quality products and trusted service.
-  </p>
+<h2 id="aboutTitle">About CENTRAL EXPO</h2>
+<p id="aboutText">CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia, bringing premium Sri Lankan tea, coffee and spices to customers through quality products and trusted service.</p>
 </section>
 
 <section class="contact">
-  <h2 id="contactTitle">Contact Us</h2>
-  <p>Jeddah, Saudi Arabia</p>
-  <p>Email: centralexpo@outlook.com</p>
-  <a class="btn" href="https://wa.me/966557124062" target="_blank">
-    WhatsApp: +966 55 712 4062
-  </a>
+<h2 id="contactTitle">Contact Us</h2>
+<p>Jeddah, Saudi Arabia</p>
+<p>Email: centralexpo@outlook.com</p>
+<a class="btn" href="https://wa.me/966557124062" target="_blank" rel="noopener">WhatsApp: +966 55 712 4062</a>
 </section>
 
 <footer>© 2026 CENTRAL EXPO. All Rights Reserved.</footer>
@@ -87,6 +77,7 @@ footer{background:var(--brown);color:white;padding:22px;text-align:center}
 <script>
 const SUPABASE_URL="https://zztzoseicobccuznxpfa.supabase.co";
 const SUPABASE_KEY="sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
+const WHATSAPP_NUMBER="966557124062";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let allProducts=[];
@@ -94,147 +85,178 @@ let currentLanguage="en";
 let currentCategory="All";
 
 const translations={
-  en:{
-    heroTitle:"A Taste of Sri Lanka",
-    heroText:"Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia",
-    shopButton:"Explore Products",
-    productTitle:"Our Products",
-    aboutTitle:"About CENTRAL EXPO",
-    aboutText:"CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia, bringing premium Sri Lankan tea, coffee and spices to customers through quality products and trusted service.",
-    contactTitle:"Contact Us",
-    languageButton:"العربية",
-    enquire:"Enquire on WhatsApp",
-    loading:"Loading products...",
-    empty:"Products will be available soon.",
-    error:"Unable to load products. Please try again later.",
-    sizes:"Sizes"
-  },
-  ar:{
-    heroTitle:"نكهة من سريلانكا",
-    heroText:"شاي وقهوة وتوابل فاخرة – من سريلانكا إلى المملكة العربية السعودية",
-    shopButton:"استكشف المنتجات",
-    productTitle:"منتجاتنا",
-    aboutTitle:"عن CENTRAL EXPO",
-    aboutText:"CENTRAL EXPO شركة سريلانكية تتوسع في المملكة العربية السعودية، وتقدم الشاي والقهوة والتوابل السريلانكية الفاخرة بجودة عالية وخدمة موثوقة.",
-    contactTitle:"اتصل بنا",
-    languageButton:"English",
-    enquire:"استفسر عبر واتساب",
-    loading:"جارٍ تحميل المنتجات...",
-    empty:"ستتوفر المنتجات قريباً.",
-    error:"تعذر تحميل المنتجات. يرجى المحاولة لاحقاً.",
-    sizes:"الأحجام"
-  }
+en:{
+heroTitle:"A Taste of Sri Lanka",
+heroText:"Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia",
+shopButton:"Explore Products",
+productTitle:"Our Products",
+aboutTitle:"About CENTRAL EXPO",
+aboutText:"CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia, bringing premium Sri Lankan tea, coffee and spices to customers through quality products and trusted service.",
+contactTitle:"Contact Us",
+languageButton:"العربية",
+enquire:"Send Enquiry on WhatsApp",
+loading:"Loading products...",
+empty:"Products will be available soon.",
+error:"Unable to load products. Please try again later.",
+size:"Pack Size",
+quantity:"Quantity",
+customer:"Your Name",
+chooseSize:"Select pack size",
+enterName:"Enter your name",
+invalid:"Please enter your name and a valid quantity."
+},
+ar:{
+heroTitle:"نكهة من سريلانكا",
+heroText:"شاي وقهوة وتوابل فاخرة – من سريلانكا إلى المملكة العربية السعودية",
+shopButton:"استكشف المنتجات",
+productTitle:"منتجاتنا",
+aboutTitle:"عن CENTRAL EXPO",
+aboutText:"CENTRAL EXPO شركة سريلانكية تتوسع في المملكة العربية السعودية، وتقدم الشاي والقهوة والتوابل السريلانكية الفاخرة بجودة عالية وخدمة موثوقة.",
+contactTitle:"اتصل بنا",
+languageButton:"English",
+enquire:"أرسل استفسارك عبر واتساب",
+loading:"جارٍ تحميل المنتجات...",
+empty:"ستتوفر المنتجات قريباً.",
+error:"تعذر تحميل المنتجات. يرجى المحاولة لاحقاً.",
+size:"حجم العبوة",
+quantity:"الكمية",
+customer:"اسمك",
+chooseSize:"اختر حجم العبوة",
+enterName:"أدخل اسمك",
+invalid:"يرجى إدخال اسمك وكمية صحيحة."
+}
 };
 
 function toggleLanguage(){
-  currentLanguage=currentLanguage==="en"?"ar":"en";
-  const t=translations[currentLanguage];
-  document.documentElement.lang=currentLanguage;
-  document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-
-  Object.keys(t).forEach(key=>{
-    const el=document.getElementById(key);
-    if(el)el.textContent=t[key];
-  });
-  renderProducts();
+currentLanguage=currentLanguage==="en"?"ar":"en";
+const t=translations[currentLanguage];
+document.documentElement.lang=currentLanguage;
+document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
+Object.keys(t).forEach(key=>{
+const el=document.getElementById(key);
+if(el)el.textContent=t[key];
+});
+document.querySelectorAll(".categories button").forEach(b=>{
+const c=b.dataset.cat;
+b.textContent=currentLanguage==="ar"
+?({All:"الكل",Tea:"الشاي",Coffee:"القهوة",Spices:"التوابل"}[c])
+:c;
+});
+renderProducts();
 }
 
 function filterProducts(category,button){
-  currentCategory=category;
-  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  renderProducts();
+currentCategory=category;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
+}
+
+function makeField(tag,attrs,text){
+const el=document.createElement(tag);
+Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));
+if(text!==undefined)el.textContent=text;
+return el;
 }
 
 function renderProducts(){
-  const list=document.getElementById("productList");
-  const t=translations[currentLanguage];
-  list.replaceChildren();
+const list=document.getElementById("productList");
+const t=translations[currentLanguage];
+list.replaceChildren();
 
-  const products=currentCategory==="All"
-    ?allProducts
-    :allProducts.filter(p=>(p.category||"").toLowerCase()===currentCategory.toLowerCase());
+const products=currentCategory==="All"
+?allProducts
+:allProducts.filter(p=>(p.category||"").toLowerCase()===currentCategory.toLowerCase());
 
-  if(!products.length){
-    document.getElementById("status").textContent=t.empty;
-    return;
-  }
+if(!products.length){
+document.getElementById("status").textContent=t.empty;
+return;
+}
+document.getElementById("status").textContent="";
 
-  document.getElementById("status").textContent="";
+products.forEach((product,index)=>{
+const card=makeField("div",{class:"product"});
+const gallery=makeField("div",{class:"gallery"});
 
-  products.forEach(product=>{
-    const card=document.createElement("div");
-    card.className="product";
+let photos=Array.isArray(product.image_urls)?product.image_urls.filter(Boolean):[];
+if(!photos.length&&product.image_url)photos=[product.image_url];
+if(!photos.length)photos=["https://placehold.co/600x400/faf7ef/352319?text=CENTRAL+EXPO"];
 
-    const gallery=document.createElement("div");
-    gallery.className="gallery";
+photos.forEach(url=>{
+const img=makeField("img",{src:url,alt:product.name||"CENTRAL EXPO product",loading:"lazy"});
+gallery.appendChild(img);
+});
 
-    let photos=Array.isArray(product.image_urls)
-      ?product.image_urls.filter(Boolean)
-      :[];
+const info=makeField("div",{class:"product-info"});
+info.appendChild(makeField("h3",{},product.name||""));
+info.appendChild(makeField("p",{},product.description||""));
 
-    if(!photos.length && product.image_url){
-      photos=[product.image_url];
-    }
+const nameInput=makeField("input",{type:"text",placeholder:t.enterName,"aria-label":t.customer});
+const sizeSelect=makeField("select",{"aria-label":t.size});
+sizeSelect.appendChild(makeField("option",{value:""},t.chooseSize));
 
-    if(!photos.length){
-      photos=["https://placehold.co/600x400/faf7ef/352319?text=CENTRAL+EXPO"];
-    }
+const sizes=Array.isArray(product.sizes)?product.sizes:[];
+sizes.forEach(size=>{
+sizeSelect.appendChild(makeField("option",{value:size},size));
+});
+if(!sizes.length){
+sizeSelect.appendChild(makeField("option",{value:"Not specified"},"Not specified"));
+}
 
-    photos.forEach(url=>{
-      const img=document.createElement("img");
-      img.src=url;
-      img.alt=product.name||"CENTRAL EXPO product";
-      img.loading="lazy";
-      gallery.appendChild(img);
-    });
+const quantityInput=makeField("input",{type:"number",min:"1",step:"1",value:"1","aria-label":t.quantity});
+const orderButton=makeField("a",{class:"order-button",href:"#"},t.enquire);
 
-    const info=document.createElement("div");
-    info.className="product-info";
+orderButton.addEventListener("click",event=>{
+event.preventDefault();
+const customerName=nameInput.value.trim();
+const quantity=Number(quantityInput.value);
+const selectedSize=sizeSelect.value;
 
-    const name=document.createElement("h3");
-    name.textContent=product.name||"";
+if(!customerName||!Number.isInteger(quantity)||quantity<1||!selectedSize){
+alert(t.invalid);
+return;
+}
 
-    const description=document.createElement("p");
-    description.textContent=product.description||"";
+const message=[
+"Hello CENTRAL EXPO, I would like to make an order enquiry.",
+"Product: "+product.name,
+"Pack size: "+selectedSize,
+"Quantity: "+quantity,
+"Customer name: "+customerName,
+"Please share availability and wholesale/retail pricing."
+].join("\n");
 
-    const sizes=document.createElement("p");
-    sizes.textContent=t.sizes+": "+((product.sizes||[]).join(", ")||"Contact us");
+window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+});
 
-    const link=document.createElement("a");
-    link.className="btn";
-    link.textContent=t.enquire;
-    link.href="https://wa.me/966557124062?text="+
-      encodeURIComponent("Hello CENTRAL EXPO, I am interested in "+(product.name||"your products"));
-    link.target="_blank";
-    link.rel="noopener";
+info.appendChild(makeField("p",{},t.size));
+info.appendChild(sizeSelect);
+info.appendChild(makeField("p",{},t.quantity));
+info.appendChild(quantityInput);
+info.appendChild(makeField("p",{},t.customer));
+info.appendChild(nameInput);
+info.appendChild(orderButton);
 
-    info.append(name,description,sizes,link);
-    card.append(gallery,info);
-    list.appendChild(card);
-  });
+card.append(gallery,info);
+list.appendChild(card);
+});
 }
 
 async function loadProducts(){
-  const t=translations[currentLanguage];
-  document.getElementById("status").textContent=t.loading;
+document.getElementById("status").textContent=translations[currentLanguage].loading;
+const {data,error}=await db.from("products")
+.select("id,name,category,description,sizes,image_url,image_urls")
+.eq("is_active",true)
+.order("created_at",{ascending:false});
 
-  const {data,error}=await db
-    .from("products")
-    .select("id,name,category,description,sizes,image_url,image_urls")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false});
-
-  if(error){
-    console.error("Product loading error:",error);
-    document.getElementById("status").textContent=t.error;
-    return;
-  }
-
-  allProducts=data||[];
-  renderProducts();
+if(error){
+console.error(error);
+document.getElementById("status").textContent=translations[currentLanguage].error;
+return;
 }
-
+allProducts=data||[];
+renderProducts();
+}
 loadProducts();
 </script>
 </body>
