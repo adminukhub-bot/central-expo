@@ -16,7 +16,9 @@ button.secondary{background:#526b3c}
 button.delete{background:#a83232}
 .hidden{display:none}
 .product{border-top:1px solid #ddd;padding:12px 0}
+.product img{width:100px;height:100px;object-fit:cover;border-radius:8px}
 small{color:#666}
+#preview{max-width:180px;max-height:180px;display:none;margin:10px 0;border-radius:8px}
 </style>
 </head>
 <body>
@@ -40,17 +42,27 @@ small{color:#666}
 
 <div class="card">
 <h2>Add New Product</h2>
+
 <input id="name" placeholder="Product name" required>
+
 <select id="category">
 <option value="Tea">Tea</option>
 <option value="Coffee">Coffee</option>
 <option value="Spices">Spices</option>
 </select>
+
 <textarea id="description" placeholder="Product description"></textarea>
 <input id="price" type="number" step="0.01" placeholder="Price (SAR)">
 <input id="stock" type="number" placeholder="Stock quantity">
 <input id="sizes" placeholder="Pack sizes, e.g. 100g, 250g, 500g">
-<input id="image" type="url" placeholder="Product image URL (optional)">
+
+<label for="imageFile"><b>Product Image</b></label>
+<input id="imageFile" type="file" accept="image/*">
+<small>Choose an image from your laptop or mobile gallery. Maximum size: 5 MB.</small>
+<img id="preview" alt="Image preview">
+
+<input id="image" type="url" placeholder="Or paste an image URL (optional)">
+
 <button class="secondary" onclick="addProduct()">Add Product</button>
 <p id="message"></p>
 </div>
@@ -68,6 +80,33 @@ const SUPABASE_KEY = "sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
 const ADMIN_EMAIL = "centralexpo@outlook.com";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const imageFile = document.getElementById("imageFile");
+const preview = document.getElementById("preview");
+
+imageFile.addEventListener("change", () => {
+  const file = imageFile.files[0];
+  if (!file) {
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    imageFile.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image must be 5 MB or smaller.");
+    imageFile.value = "";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
 
 async function login(){
   const email = document.getElementById("email").value.trim().toLowerCase();
@@ -90,6 +129,7 @@ async function login(){
 
 async function checkSession(){
   const {data:{session}} = await db.auth.getSession();
+
   if(session && session.user.email.toLowerCase() === ADMIN_EMAIL){
     document.getElementById("login").classList.add("hidden");
     document.getElementById("dashboard").classList.remove("hidden");
@@ -108,13 +148,51 @@ async function logout(){
 async function addProduct(){
   const msg = document.getElementById("message");
   const name = document.getElementById("name").value.trim();
+  const file = imageFile.files[0];
+
   if(!name){
     msg.textContent = "Please enter a product name.";
     return;
   }
 
+  if(file && file.size > 5 * 1024 * 1024){
+    msg.textContent = "Image must be 5 MB or smaller.";
+    return;
+  }
+
+  msg.textContent = "Saving product...";
+
+  let imageUrl = document.getElementById("image").value.trim() || null;
+
+  if(file){
+    msg.textContent = "Uploading image...";
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const filePath = Date.now() + "-" + crypto.randomUUID() + "." + extension;
+
+    const {error: uploadError} = await db.storage
+      .from("product-images")
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type
+      });
+
+    if(uploadError){
+      msg.textContent = "Image upload failed: " + uploadError.message;
+      return;
+    }
+
+    const {data} = db.storage
+      .from("product-images")
+      .getPublicUrl(filePath);
+
+    imageUrl = data.publicUrl;
+  }
+
   const rawPrice = document.getElementById("price").value;
   const rawStock = document.getElementById("stock").value;
+
   const sizes = document.getElementById("sizes").value
     .split(",").map(x=>x.trim()).filter(Boolean);
 
@@ -125,19 +203,28 @@ async function addProduct(){
     price: rawPrice === "" ? null : Number(rawPrice),
     stock: rawStock === "" ? 0 : Number(rawStock),
     sizes,
-    image_url: document.getElementById("image").value.trim() || null
+    image_url: imageUrl
   };
 
+  msg.textContent = "Adding product...";
+
   const {error} = await db.from("products").insert(product);
+
   if(error){
-    msg.textContent = "Error: " + error.message;
+    msg.textContent = "Product save failed: " + error.message;
     return;
   }
 
-  msg.textContent = "Product added successfully!";
+  msg.textContent = "Product and image added successfully!";
+
   ["name","description","price","stock","sizes","image"].forEach(id=>{
     document.getElementById(id).value = "";
   });
+
+  imageFile.value = "";
+  preview.style.display = "none";
+  preview.removeAttribute("src");
+
   loadProducts();
 }
 
@@ -152,6 +239,7 @@ async function loadProducts(){
     area.textContent = "Could not load products: " + error.message;
     return;
   }
+
   area.replaceChildren();
 
   if(!data.length){
@@ -162,6 +250,13 @@ async function loadProducts(){
   data.forEach(product=>{
     const item = document.createElement("div");
     item.className = "product";
+
+    if(product.image_url){
+      const img = document.createElement("img");
+      img.src = product.image_url;
+      img.alt = product.name;
+      item.appendChild(img);
+    }
 
     const title = document.createElement("strong");
     title.textContent = product.name + " — " + product.category;
@@ -190,6 +285,7 @@ async function loadProducts(){
 async function editProduct(product){
   const price = prompt("Enter new price in SAR:",product.price ?? "");
   if(price === null) return;
+
   const stock = prompt("Enter new stock quantity:",product.stock ?? 0);
   if(stock === null) return;
 
@@ -197,6 +293,7 @@ async function editProduct(product){
     alert("Enter a valid price.");
     return;
   }
+
   if(!Number.isInteger(Number(stock)) || Number(stock)<0){
     alert("Enter a valid stock quantity.");
     return;
@@ -213,7 +310,9 @@ async function editProduct(product){
 
 async function deleteProduct(id,name){
   if(!confirm("Delete "+name+"?")) return;
+
   const {error} = await db.from("products").delete().eq("id",id);
+
   if(error) alert("Delete failed: "+error.message);
   else loadProducts();
 }
