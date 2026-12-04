@@ -352,11 +352,11 @@ function showHome(){
 
 $("year").textContent = new Date().getFullYear();
 
-async function startWebsite(){
-  await loadSettings();
-  await Promise.all([loadProducts(),loadPages()]);
-}
-startWebsite();
+Promise.allSettled([
+  loadSettings(),
+  loadProducts(),
+  loadPages()
+]);
 </script>
 </body>
 </html>
