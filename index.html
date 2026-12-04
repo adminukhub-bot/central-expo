@@ -2,262 +2,443 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CENTRAL EXPO | Premium Sri Lankan Products</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTRAL EXPO | Premium Tea, Coffee & Spices</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--brown:#352319;--green:#315b3c;--gold:#c6a45b;--ivory:#faf7ef}
+:root{--brown:#39251b;--green:#355b3d;--ivory:#f8f5ed}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--ivory);color:var(--brown)}
-header{background:var(--brown);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
-button,.btn{background:var(--gold);color:var(--brown);border:0;padding:12px 17px;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none}
-.hero{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#352319,#526b43);color:white}
-.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+body{margin:0;background:var(--ivory);color:var(--brown);font-family:Arial,sans-serif}
+header{background:var(--brown);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h2{margin:0;letter-spacing:2px}
+nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--green);color:white;cursor:pointer}
+button:hover{opacity:.88}
+.lang{background:white;color:var(--brown)}
+.hero{padding:75px 7%;background-size:cover;background-position:center;min-height:300px;display:flex;align-items:center}
+.hero-content{max-width:650px;background:#ffffffdf;padding:25px;border-radius:12px}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 15px}
 .hero p{font-size:18px;line-height:1.6}
-.section{padding:45px 6%;text-align:center}
-.section h2{font-size:30px}
-.categories{margin:22px 0}
-.categories button{margin:5px;padding:10px 18px;border:1px solid var(--green);border-radius:25px;background:white;color:var(--green)}
-.categories button.active{background:var(--green);color:white}
-#productList{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;text-align:left}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #00000012}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding:8px;background:#f3efe7}
-.gallery img{display:block;width:100%;height:auto;max-height:350px;object-fit:contain;background:white;border-radius:5px}
-.product-info{padding:17px}
-.product h3{margin:0 0 10px}
-.product p{line-height:1.5}
-.product input,.product select{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #ccc;border-radius:6px;font-size:15px;background:white}
-.order-button{display:block;text-align:center;background:var(--green);color:white;padding:13px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:12px}
-.about{background:#eee8da;padding:45px 8%;text-align:center;line-height:1.8}
-.contact{padding:45px 20px;text-align:center}
-footer{background:var(--brown);color:white;padding:22px;text-align:center}
-#status{color:var(--green)}
+section{padding:35px 6%;scroll-margin-top:20px}
+h2.section-title{font-size:28px;margin-top:0}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:var(--brown)}
+.categories button.active{background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 12px #0001;overflow:hidden}
+.card img{width:100%;height:210px;object-fit:contain;background:#fafafa;border-radius:8px}
+.gallery{display:flex;gap:7px;overflow-x:auto;margin:8px 0}
+.gallery img{width:65px;height:65px;object-fit:contain;border:1px solid #ddd;cursor:pointer;border-radius:5px}
+.card h3{margin-bottom:7px}
+.card p{line-height:1.5}
+.card input,.card select{width:100%;padding:10px;margin:5px 0 10px;border:1px solid #ccc;border-radius:6px}
+.price{font-weight:bold;color:var(--green)}
+.info{line-height:1.8;white-space:pre-line}
+.custom-section{background:white;margin:15px 6%;padding:25px;border-radius:12px}
+.custom-section img{max-width:100%;max-height:400px;object-fit:contain;display:block;margin:15px auto}
+.custom-section p{line-height:1.7;white-space:pre-line}
+footer{background:var(--brown);color:white;text-align:center;padding:25px}
+footer a{color:white}
+.hidden{display:none!important}
+#pageContent{min-height:200px}
+#status{text-align:center;padding:20px;color:#666}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:35px 5%}
+ section{padding:25px 5%}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">CENTRAL EXPO</div>
-<button onclick="toggleLanguage()" id="languageButton">العربية</button>
+<h2 id="brandName">CENTRAL EXPO</h2>
+<nav id="navigation">
+<a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+<a href="#products" data-en="Products" data-ar="المنتجات">Products</a>
+<a href="#about" data-en="About" data-ar="من نحن">About</a>
+<a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+</nav>
+<button class="lang" onclick="toggleLanguage()">العربية</button>
 </header>
 
-<section class="hero">
-<h1 id="heroTitle">A Taste of Sri Lanka</h1>
-<p id="heroText">Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia</p>
-<a class="btn" href="#products" id="shopButton">Explore Products</a>
-</section>
-
-<section class="section" id="products">
-<h2 id="productTitle">Our Products</h2>
-<div class="categories">
-<button class="active" onclick="filterProducts('All',this)" data-cat="All">All</button>
-<button onclick="filterProducts('Tea',this)" data-cat="Tea">Tea</button>
-<button onclick="filterProducts('Coffee',this)" data-cat="Coffee">Coffee</button>
-<button onclick="filterProducts('Spices',this)" data-cat="Spices">Spices</button>
+<div id="home">
+<div class="hero" id="hero">
+<div class="hero-content">
+<h1 id="headline">Premium Tea, Coffee & Spices</h1>
+<p id="heroDescription">From Sri Lanka to Saudi Arabia</p>
+<a href="#products"><button id="shopButton">Explore Products</button></a>
 </div>
-<p id="status">Loading products...</p>
-<div id="productList"></div>
+</div>
+</div>
+
+<div id="customHomeSections"></div>
+
+<section id="products">
+<h2 class="section-title" id="productsTitle">Our Products</h2>
+<div class="categories">
+<button class="active" onclick="filterProducts('All',this)" data-en="All" data-ar="الكل">All</button>
+<button onclick="filterProducts('Tea',this)" data-en="Tea" data-ar="الشاي">Tea</button>
+<button onclick="filterProducts('Coffee',this)" data-en="Coffee" data-ar="القهوة">Coffee</button>
+<button onclick="filterProducts('Spices',this)" data-en="Spices" data-ar="التوابل">Spices</button>
+</div>
+<div class="grid" id="productGrid"></div>
+<p id="productStatus"></p>
 </section>
 
-<section class="about">
-<h2 id="aboutTitle">About CENTRAL EXPO</h2>
-<p id="aboutText">CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia, bringing premium Sri Lankan tea, coffee and spices to customers through quality products and trusted service.</p>
+<section id="about">
+<h2 class="section-title" id="aboutTitle">About CENTRAL EXPO</h2>
+<p id="aboutText" class="info">Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia</p>
 </section>
 
-<section class="contact">
-<h2 id="contactTitle">Contact Us</h2>
-<p>Jeddah, Saudi Arabia</p>
-<p>Email: centralexpo@outlook.com</p>
-<a class="btn" href="https://wa.me/966557124062" target="_blank" rel="noopener">WhatsApp: +966 55 712 4062</a>
+<section id="contact">
+<h2 class="section-title" id="contactTitle">Contact Us</h2>
+<div class="card info">
+<p><strong id="contactLocationLabel">Location:</strong> <span id="contactLocation">Jeddah, Saudi Arabia</span></p>
+<p><strong>Email:</strong> <a id="emailLink" href="mailto:centralexpo@outlook.com">centralexpo@outlook.com</a></p>
+<p><strong>WhatsApp:</strong> <a id="whatsappLink" href="https://wa.me/966557124062">+966557124062</a></p>
+<p id="deliveryText"></p>
+<div id="socialLinks"></div>
+</div>
 </section>
 
-<footer>© 2026 CENTRAL EXPO. All Rights Reserved.</footer>
+<div id="pageContent"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+<p id="footerBrand">CENTRAL EXPO</p>
+<p id="footerSlogan">Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia</p>
+<p>© <span id="year"></span> CENTRAL EXPO</p>
+</footer>
+
+<p id="status">Loading website...</p>
+
 <script>
 const SUPABASE_URL="https://zztzoseicobccuznxpfa.supabase.co";
 const SUPABASE_KEY="sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
-const WHATSAPP_NUMBER="966557124062";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+let language='en';
 let allProducts=[];
-let currentLanguage="en";
-let currentCategory="All";
+let currentFilter='All';
+let settings={};
+let pages=[];
 
-const translations={
-en:{
-heroTitle:"A Taste of Sri Lanka",
-heroText:"Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia",
-shopButton:"Explore Products",
-productTitle:"Our Products",
-aboutTitle:"About CENTRAL EXPO",
-aboutText:"CENTRAL EXPO is a Sri Lankan company expanding into Saudi Arabia, bringing premium Sri Lankan tea, coffee and spices to customers through quality products and trusted service.",
-contactTitle:"Contact Us",
-languageButton:"العربية",
-enquire:"Send Enquiry on WhatsApp",
-loading:"Loading products...",
-empty:"Products will be available soon.",
-error:"Unable to load products. Please try again later.",
-size:"Pack Size",
-quantity:"Quantity",
-customer:"Your Name",
-chooseSize:"Select pack size",
-enterName:"Enter your name",
-invalid:"Please enter your name and a valid quantity."
-},
-ar:{
-heroTitle:"نكهة من سريلانكا",
-heroText:"شاي وقهوة وتوابل فاخرة – من سريلانكا إلى المملكة العربية السعودية",
-shopButton:"استكشف المنتجات",
-productTitle:"منتجاتنا",
-aboutTitle:"عن CENTRAL EXPO",
-aboutText:"CENTRAL EXPO شركة سريلانكية تتوسع في المملكة العربية السعودية، وتقدم الشاي والقهوة والتوابل السريلانكية الفاخرة بجودة عالية وخدمة موثوقة.",
-contactTitle:"اتصل بنا",
-languageButton:"English",
-enquire:"أرسل استفسارك عبر واتساب",
-loading:"جارٍ تحميل المنتجات...",
-empty:"ستتوفر المنتجات قريباً.",
-error:"تعذر تحميل المنتجات. يرجى المحاولة لاحقاً.",
-size:"حجم العبوة",
-quantity:"الكمية",
-customer:"اسمك",
-chooseSize:"اختر حجم العبوة",
-enterName:"أدخل اسمك",
-invalid:"يرجى إدخال اسمك وكمية صحيحة."
-}
+const words={
+ en:{
+  products:'Our Products',about:'About CENTRAL EXPO',contact:'Contact Us',
+  shop:'Explore Products',order:'Enquire on WhatsApp',
+  name:'Your name',quantity:'Quantity',size:'Pack size',
+  choose:'Choose size',price:'Price on request',
+  noProducts:'No products available at the moment.',
+  loading:'Loading website...',all:'All'
+ },
+ ar:{
+  products:'منتجاتنا',about:'عن CENTRAL EXPO',contact:'اتصل بنا',
+  shop:'استكشف المنتجات',order:'استفسر عبر واتساب',
+  name:'اسمك',quantity:'الكمية',size:'حجم العبوة',
+  choose:'اختر الحجم',price:'السعر عند الطلب',
+  noProducts:'لا توجد منتجات متاحة حالياً.',
+  loading:'جاري تحميل الموقع...',all:'الكل'
+ }
 };
 
+function val(key,fallback=''){
+ return settings[key]!==undefined&&settings[key]!==null&&settings[key]!==''?settings[key]:fallback;
+}
+
+function setText(id,text){
+ const el=document.getElementById(id);
+ if(el)el.textContent=text||'';
+}
+
+async function loadWebsite(){
+ try{
+  const [settingResult,productResult,pageResult]=await Promise.all([
+   db.from('site_settings').select('settings').eq('id',1).maybeSingle(),
+   db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false}),
+   db.from('site_pages').select('*').eq('is_published',true).order('sort_order')
+  ]);
+
+  if(settingResult.data?.settings)settings=settingResult.data.settings;
+  if(productResult.error)throw productResult.error;
+  allProducts=productResult.data||[];
+  pages=pageResult.data||[];
+
+  applySettings();
+  renderProducts();
+  renderHomeSections();
+  renderNavigation();
+  setText('status','');
+  document.getElementById('status').classList.add('hidden');
+ }catch(error){
+  setText('status','Website loading error: '+error.message);
+ }
+}
+
+function applySettings(){
+ const brand=val('brand','CENTRAL EXPO');
+ document.title=brand+' | '+val('slogan','Premium Tea, Coffee & Spices');
+ setText('brandName',brand);
+ setText('footerBrand',brand);
+ setText('footerSlogan',val('slogan','Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia'));
+
+ const c1=val('color1','#39251b');
+ const c2=val('color2','#355b3d');
+ document.documentElement.style.setProperty('--brown',c1);
+ document.documentElement.style.setProperty('--green',c2);
+
+ setText('headline',language==='en'
+  ?val('headline_en','Premium Tea, Coffee & Spices')
+  :val('headline_ar','الشاي والقهوة والتوابل الفاخرة'));
+
+ setText('heroDescription',language==='en'
+  ?val('description_en',val('slogan','From Sri Lanka to Saudi Arabia'))
+  :val('description_ar',val('slogan','من سريلانكا إلى المملكة العربية السعودية')));
+
+ const banner=val('banner_url','');
+ document.getElementById('hero').style.backgroundImage=banner
+  ?linear-gradient(#ffffff55,#ffffff55),url("${banner.replace(/"/g,'')}"):'none';
+
+ setText('shopButton',words[language].shop);
+ setText('productsTitle',words[language].products);
+ setText('aboutTitle',words[language].about);
+ setText('aboutText',language==='en'
+  ?val('description_en',val('slogan','Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia'))
+  :val('description_ar',val('slogan','الشاي والقهوة والتوابل الفاخرة')));
+ setText('contactTitle',words[language].contact);
+
+ const email=val('contact_email','centralexpo@outlook.com');
+ const emailLink=document.getElementById('emailLink');
+ emailLink.textContent=email;
+ emailLink.href='mailto:'+email;
+
+ const phone=val('whatsapp','+966557124062').replace(/[^\d]/g,'');
+ const wa=document.getElementById('whatsappLink');
+ wa.textContent='+'+phone;
+ wa.href='https://wa.me/'+phone;
+
+ setText('contactLocation',val('location','Jeddah, Saudi Arabia'));
+ setText('deliveryText',val('delivery',''));
+
+ const social=document.getElementById('socialLinks');
+ social.innerHTML='';
+ ['instagram','facebook','tiktok','snapchat'].forEach(key=>{
+  if(val(key,'')){
+   const a=document.createElement('a');
+   a.href=val(key);
+   a.target='_blank';
+   a.rel='noopener';
+   a.textContent=key.charAt(0).toUpperCase()+key.slice(1)+'  ';
+   a.style.marginRight='12px';
+   social.appendChild(a);
+  }
+ });
+
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+}
+
 function toggleLanguage(){
-currentLanguage=currentLanguage==="en"?"ar":"en";
-const t=translations[currentLanguage];
-document.documentElement.lang=currentLanguage;
-document.documentElement.dir=currentLanguage==="ar"?"rtl":"ltr";
-Object.keys(t).forEach(key=>{
-const el=document.getElementById(key);
-if(el)el.textContent=t[key];
-});
-document.querySelectorAll(".categories button").forEach(b=>{
-const c=b.dataset.cat;
-b.textContent=currentLanguage==="ar"
-?({All:"الكل",Tea:"الشاي",Coffee:"القهوة",Spices:"التوابل"}[c])
-:c;
-});
-renderProducts();
+ language=language==='en'?'ar':'en';
+ document.querySelector('.lang').textContent=language==='en'?'العربية':'English';
+ applySettings();
+ renderProducts();
+ renderHomeSections();
+ renderNavigation();
+ if(document.getElementById('pageContent').dataset.slug){
+  const page=pages.find(p=>p.slug===document.getElementById('pageContent').dataset.slug);
+  if(page)showPage(page);
+ }
+}
+
+function renderNavigation(){
+ const nav=document.getElementById('navigation');
+ nav.innerHTML='';
+ const links=[
+  {label:language==='en'?'Home':'الرئيسية',href:'#home'},
+  {label:language==='en'?'Products':'المنتجات',href:'#products'},
+  {label:language==='en'?'About':'من نحن',href:'#about'},
+  {label:language==='en'?'Contact':'اتصل بنا',href:'#contact'}
+ ];
+ links.forEach(item=>{
+  const a=document.createElement('a');
+  a.href=item.href;a.textContent=item.label;nav.appendChild(a);
+ });
+ pages.forEach(p=>{
+  const a=document.createElement('a');
+  a.href='#page-'+p.slug;
+  a.textContent=language==='en'?(p.title_en||p.slug):(p.title_ar||p.title_en||p.slug);
+  a.onclick=(e)=>{e.preventDefault();showPage(p)};
+  nav.appendChild(a);
+ });
 }
 
 function filterProducts(category,button){
-currentCategory=category;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderProducts();
-}
-
-function makeField(tag,attrs,text){
-const el=document.createElement(tag);
-Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));
-if(text!==undefined)el.textContent=text;
-return el;
+ currentFilter=category;
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ renderProducts();
 }
 
 function renderProducts(){
-const list=document.getElementById("productList");
-const t=translations[currentLanguage];
-list.replaceChildren();
+ const root=document.getElementById('productGrid');
+ root.innerHTML='';
+ const filtered=currentFilter==='All'?allProducts:allProducts.filter(p=>
+  (p.category||'').toLowerCase()===currentFilter.toLowerCase()
+ );
+ if(!filtered.length){
+  setText('productStatus',words[language].noProducts);
+  return;
+ }
+ setText('productStatus','');
+ filtered.forEach(p=>{
+  const card=document.createElement('div');
+  card.className='card';
 
-const products=currentCategory==="All"
-?allProducts
-:allProducts.filter(p=>(p.category||"").toLowerCase()===currentCategory.toLowerCase());
+  const images=Array.isArray(p.image_urls)&&p.image_urls.length
+   ?p.image_urls:(p.image_url?[p.image_url]:[]);
 
-if(!products.length){
-document.getElementById("status").textContent=t.empty;
-return;
+  const main=document.createElement('img');
+  main.alt=p.name||'Product';
+  main.src=images[0]||'';
+  if(!images.length)main.style.display='none';
+  card.appendChild(main);
+
+  if(images.length>1){
+   const gallery=document.createElement('div');
+   gallery.className='gallery';
+   images.forEach(src=>{
+    const thumb=document.createElement('img');
+    thumb.src=src;thumb.alt=p.name||'Product image';
+    thumb.onclick=()=>main.src=src;
+    gallery.appendChild(thumb);
+   });
+   card.appendChild(gallery);
+  }
+
+  const title=document.createElement('h3');
+  title.textContent=p.name||'';
+  card.appendChild(title);
+
+  const category=document.createElement('p');
+  category.textContent=p.category||'';
+  card.appendChild(category);
+
+  if(p.description){
+   const desc=document.createElement('p');
+   desc.textContent=p.description;
+   card.appendChild(desc);
+  }
+
+  const price=document.createElement('p');
+  price.className='price';
+  price.textContent=p.price!==null&&p.price!==undefined&&p.price!==''
+   ?'SAR '+p.price:words[language].price;
+  card.appendChild(price);
+
+  const sizeLabel=document.createElement('label');
+  sizeLabel.textContent=words[language].size;
+  card.appendChild(sizeLabel);
+
+  const size=document.createElement('select');
+  const sizes=p.sizes||[];
+  const first=document.createElement('option');
+  first.value='';first.textContent=words[language].choose;
+  size.appendChild(first);
+  sizes.forEach(s=>{
+   const option=document.createElement('option');
+   option.value=s;option.textContent=s;size.appendChild(option);
+  });
+  card.appendChild(size);
+
+  const quantity=document.createElement('input');
+  quantity.type='number';quantity.min='1';quantity.value='1';
+  quantity.placeholder=words[language].quantity;
+  card.appendChild(quantity);
+
+  const customer=document.createElement('input');
+  customer.placeholder=words[language].name;
+  card.appendChild(customer);
+
+  const order=document.createElement('button');
+  order.textContent=words[language].order;
+  order.style.width='100%';
+  order.onclick=()=>sendOrder(p,size.value,quantity.value,customer.value);
+  card.appendChild(order);
+
+  root.appendChild(card);
+ });
 }
-document.getElementById("status").textContent="";
 
-products.forEach((product,index)=>{
-const card=makeField("div",{class:"product"});
-const gallery=makeField("div",{class:"gallery"});
-
-let photos=Array.isArray(product.image_urls)?product.image_urls.filter(Boolean):[];
-if(!photos.length&&product.image_url)photos=[product.image_url];
-if(!photos.length)photos=["https://placehold.co/600x400/faf7ef/352319?text=CENTRAL+EXPO"];
-
-photos.forEach(url=>{
-const img=makeField("img",{src:url,alt:product.name||"CENTRAL EXPO product",loading:"lazy"});
-gallery.appendChild(img);
-});
-
-const info=makeField("div",{class:"product-info"});
-info.appendChild(makeField("h3",{},product.name||""));
-info.appendChild(makeField("p",{},product.description||""));
-
-const nameInput=makeField("input",{type:"text",placeholder:t.enterName,"aria-label":t.customer});
-const sizeSelect=makeField("select",{"aria-label":t.size});
-sizeSelect.appendChild(makeField("option",{value:""},t.chooseSize));
-
-const sizes=Array.isArray(product.sizes)?product.sizes:[];
-sizes.forEach(size=>{
-sizeSelect.appendChild(makeField("option",{value:size},size));
-});
-if(!sizes.length){
-sizeSelect.appendChild(makeField("option",{value:"Not specified"},"Not specified"));
+function sendOrder(product,size,quantity,name){
+ const phone=val('whatsapp','+966557124062').replace(/[^\d]/g,'');
+ if(!size){alert(language==='en'?'Please choose a pack size.':'يرجى اختيار حجم العبوة');return}
+ if(!quantity||Number(quantity)<1){alert('Please enter a valid quantity.');return}
+ const message=language==='en'
+  ?Hello CENTRAL EXPO, I would like to enquire about this product:\nProduct: ${product.name}\nCategory: ${product.category}\nPack size: ${size}\nQuantity: ${quantity}\nCustomer name: ${name||'Not provided'}\nPlease confirm price and availability.
+  :مرحباً CENTRAL EXPO، أود الاستفسار عن المنتج:\nالمنتج: ${product.name}\nالحجم: ${size}\nالكمية: ${quantity}\nالاسم: ${name||'غير محدد'}\nيرجى تأكيد السعر والتوفر.;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
 }
 
-const quantityInput=makeField("input",{type:"number",min:"1",step:"1",value:"1","aria-label":t.quantity});
-const orderButton=makeField("a",{class:"order-button",href:"#"},t.enquire);
-
-orderButton.addEventListener("click",event=>{
-event.preventDefault();
-const customerName=nameInput.value.trim();
-const quantity=Number(quantityInput.value);
-const selectedSize=sizeSelect.value;
-
-if(!customerName||!Number.isInteger(quantity)||quantity<1||!selectedSize){
-alert(t.invalid);
-return;
+function renderHomeSections(){
+ const root=document.getElementById('customHomeSections');
+ root.innerHTML='';
+ pages.filter(p=>p.slug==='home').forEach(p=>{
+  (p.content||[]).forEach(section=>renderSection(section,root));
+ });
 }
 
-const message=[
-"Hello CENTRAL EXPO, I would like to make an order enquiry.",
-"Product: "+product.name,
-"Pack size: "+selectedSize,
-"Quantity: "+quantity,
-"Customer name: "+customerName,
-"Please share availability and wholesale/retail pricing."
-].join("\n");
+function renderSection(section,root){
+ const box=document.createElement('section');
+ box.className='custom-section';
 
-window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
-});
+ const heading=language==='en'?section.heading_en:section.heading_ar;
+ const text=language==='en'?section.text_en:section.text_ar;
+ const buttonText=language==='en'?section.button_en:section.button_ar;
 
-info.appendChild(makeField("p",{},t.size));
-info.appendChild(sizeSelect);
-info.appendChild(makeField("p",{},t.quantity));
-info.appendChild(quantityInput);
-info.appendChild(makeField("p",{},t.customer));
-info.appendChild(nameInput);
-info.appendChild(orderButton);
-
-card.append(gallery,info);
-list.appendChild(card);
-});
+ if(heading){
+  const h=document.createElement('h2');h.textContent=heading;box.appendChild(h);
+ }
+ if(section.image_url){
+  const img=document.createElement('img');img.src=section.image_url;img.alt=heading||'';
+  box.appendChild(img);
+ }
+ if(text){
+  const p=document.createElement('p');p.textContent=text;box.appendChild(p);
+ }
+ if(section.type==='products'){
+  const link=document.createElement('a');link.href='#products';
+  link.textContent=buttonText||words[language].shop;
+  box.appendChild(link);
+ }
+ if(buttonText&&section.button_url){
+  const a=document.createElement('a');a.href=section.button_url;
+  const b=document.createElement('button');b.textContent=buttonText;
+  a.appendChild(b);box.appendChild(a);
+ }
+ root.appendChild(box);
 }
 
-async function loadProducts(){
-document.getElementById("status").textContent=translations[currentLanguage].loading;
-const {data,error}=await db.from("products")
-.select("id,name,category,description,sizes,image_url,image_urls")
-.eq("is_active",true)
-.order("created_at",{ascending:false});
+function showPage(page){
+ const root=document.getElementById('pageContent');
+ root.innerHTML='';
+ root.dataset.slug=page.slug;
+ const heading=document.createElement('h1');
+ heading.textContent=language==='en'?(page.title_en||page.slug):(page.title_ar||page.title_en||page.slug);
+ const section=document.createElement('section');
+ section.appendChild(heading);
+ root.appendChild(section);
+ (page.content||[]).forEach(s=>renderSection(s,root));
+ root.scrollIntoView({behavior:'smooth'});
+}
 
-if(error){
-console.error(error);
-document.getElementById("status").textContent=translations[currentLanguage].error;
-return;
-}
-allProducts=data||[];
-renderProducts();
-}
-loadProducts();
+document.getElementById('year').textContent=new Date().getFullYear();
+loadWebsite();
 </script>
 </body>
 </html>
