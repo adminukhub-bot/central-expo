@@ -3,318 +3,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CENTRAL EXPO Admin</title>
+<title>CENTRAL EXPO — Website Builder</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f0e5;color:#382719;margin:0;padding:20px}
-.container{max-width:850px;margin:auto}
-h1{color:#493321}
-.card{background:white;padding:20px;margin:15px 0;border-radius:12px}
-input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
-button{background:#493321;color:white;border:0;cursor:pointer}
-button.secondary{background:#526b3c}
-button.delete{background:#a83232}
-.hidden{display:none}
-.product{border-top:1px solid #ddd;padding:12px 0}
-.product img{width:100px;height:100px;object-fit:contain;background:#f5f0e5;border-radius:8px;margin:4px}
-small{color:#666}
-.preview{display:flex;flex-wrap:wrap;gap:8px}
-.preview img{width:100px;height:100px;object-fit:contain;background:#f5f0e5;border-radius:8px}
+:root{--brown:#39251b;--green:#355b3d;--ivory:#f8f5ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--brown);font-family:Arial,sans-serif}
+header{background:var(--brown);color:white;padding:20px}
+header h2{margin:0}
+main{max-width:1050px;margin:25px auto;padding:15px}
+.card{background:white;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 12px #0001}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+textarea{min-height:90px}
+button{padding:11px 17px;border:0;border-radius:7px;background:var(--green);color:white;cursor:pointer;margin:4px}
+button.danger{background:#a33333}
+button.secondary{background:var(--brown)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.tab.active{background:var(--brown)}
+.panel{display:none}.panel.active{display:block}
+label{font-weight:bold}
+.small{color:#666;font-size:13px}
+.item{border:1px solid #ddd;border-radius:8px;padding:13px;margin:10px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>CENTRAL EXPO</h1>
-<p>Admin Dashboard</p>
+<header>
+<h2>CENTRAL EXPO</h2>
+<p>Complete Website Builder</p>
+</header>
 
+<main>
 <section id="login" class="card">
 <h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
+<label>Email</label>
+<input id="email" type="email" value="centralexpo@outlook.com">
+<label>Password</label>
+<input id="password" type="password" placeholder="Your admin password">
 <button onclick="login()">Login</button>
 <p id="loginMessage"></p>
 </section>
 
 <section id="dashboard" class="hidden">
 <div class="card">
-<h2>Welcome, Admin</h2>
-<button class="delete" onclick="logout()">Logout</button>
+<strong id="welcome">Website Admin</strong>
+<button class="secondary" onclick="logout()">Logout</button>
+<a href="https://adminukhub-bot.github.io/central-expo/" target="_blank">
+<button>View Website</button></a>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('settings',this)">Website Settings</button>
+<button class="tab" onclick="showTab('pages',this)">Page Builder</button>
+<button class="tab" onclick="showTab('products',this)">Products</button>
+</div>
+
+<!-- WEBSITE SETTINGS -->
+<div id="settings" class="panel active">
+<div class="card">
+<h2>Brand & Homepage</h2>
+<label>Website name</label>
+<input id="brand" placeholder="CENTRAL EXPO">
+<label>Slogan</label>
+<input id="slogan" placeholder="Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia">
+<div class="row">
+<div><label>Primary color</label><input id="color1" type="color" value="#39251b"></div>
+<div><label>Secondary color</label><input id="color2" type="color" value="#355b3d"></div>
+</div>
+<label>Homepage headline — English</label>
+<input id="headline_en">
+<label>Homepage headline — Arabic</label>
+<input id="headline_ar">
+<label>Homepage description — English</label>
+<textarea id="description_en"></textarea>
+<label>Homepage description — Arabic</label>
+<textarea id="description_ar"></textarea>
+<label>Banner image URL</label>
+<input id="banner_url" placeholder="Paste an image URL">
 </div>
 
 <div class="card">
-<h2>Add New Product</h2>
-<input id="name" placeholder="Product name">
+<h2>Contact Information</h2>
+<label>WhatsApp number (international format)</label>
+<input id="whatsapp" value="+966557124062">
+<label>Email</label>
+<input id="contact_email" value="centralexpo@outlook.com">
+<label>Location</label>
+<input id="location" value="Jeddah, Saudi Arabia">
+<label>Delivery information</label>
+<textarea id="delivery"></textarea>
+</div>
 
-<select id="category">
-<option value="Tea">Tea</option>
-<option value="Coffee">Coffee</option>
-<option value="Spices">Spices</option>
+<div class="card">
+<h2>Social Media</h2>
+<label>Instagram URL</label><input id="instagram">
+<label>Facebook URL</label><input id="facebook">
+<label>TikTok URL</label><input id="tiktok">
+<label>Snapchat URL</label><input id="snapchat">
+<button onclick="saveSettings()">Save Website Settings</button>
+<p id="settingsMessage"></p>
+</div>
+</div>
+
+<!-- PAGE BUILDER -->
+<div id="pages" class="panel">
+<div class="card">
+<h2>Create / Edit Page</h2>
+<input id="page_id" type="hidden">
+<label>Page URL name (slug)</label>
+<input id="page_slug" placeholder="about-us">
+<label>Page title — English</label>
+<input id="page_title_en">
+<label>Page title — Arabic</label>
+<input id="page_title_ar">
+<label>Page sections</label>
+<p class="small">ஒவ்வொரு பகுதியிலும் English, Arabic text மற்றும் image URL சேர்க்கலாம்.</p>
+<div id="sections"></div>
+<button onclick="addSection()">+ Add Section</button>
+<br><br>
+<label><input id="page_published" type="checkbox" style="width:auto"> Publish this page</label>
+<br>
+<button onclick="savePage()">Save Page</button>
+<button class="secondary" onclick="clearPage()">New Page</button>
+<p id="pageMessage"></p>
+</div>
+<div class="card">
+<h2>Existing Pages</h2>
+<div id="pageList">Loading...</div>
+</div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="panel">
+<div class="card">
+<h2>Add / Edit Product</h2>
+<input id="product_id" type="hidden">
+<label>Product name</label><input id="product_name">
+<label>Category</label>
+<select id="product_category">
+<option>Tea</option><option>Coffee</option><option>Spices</option>
 </select>
-
-<textarea id="description" placeholder="Product description"></textarea>
-<input id="price" type="number" step="0.01" placeholder="Price (SAR)">
-<input id="stock" type="number" placeholder="Stock quantity">
-<input id="sizes" placeholder="Pack sizes: 100g, 250g, 500g, 1kg">
-
-<label><b>Choose Product Images</b></label>
-<input id="images" type="file" accept="image/*" multiple>
-<small>Select multiple photos from your laptop or mobile. Maximum 5 MB per photo.</small>
-<div id="preview" class="preview"></div>
-
-<button class="secondary" onclick="addProduct()">Upload Images & Add Product</button>
-<p id="message"></p>
+<label>Description</label><textarea id="product_description"></textarea>
+<div class="row">
+<div><label>Price (SAR)</label><input id="product_price" type="number" step="0.01"></div>
+<div><label>Stock quantity</label><input id="product_stock" type="number" value="0"></div>
 </div>
-
+<label>Pack sizes (comma separated)</label>
+<input id="product_sizes" value="100g, 250g, 500g, 1kg, 5kg">
+<label>Product images (multiple images allowed)</label>
+<input id="product_images" type="file" accept="image/*" multiple>
+<p class="small">Maximum 5 MB per image. Images upload to your existing product-images bucket.</p>
+<button onclick="saveProduct()">Save Product</button>
+<button class="secondary" onclick="clearProduct()">New Product</button>
+<p id="productMessage"></p>
+</div>
 <div class="card">
-<h2>Manage Products</h2>
-<div id="products">Loading products...</div>
+<h2>Product List</h2>
+<div id="productList">Loading...</div>
+</div>
 </div>
 </section>
-</div>
+</main>
 
 <script>
-const SUPABASE_URL = "https://zztzoseicobccuznxpfa.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
-const ADMIN_EMAIL = "centralexpo@outlook.com";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://zztzoseicobccuznxpfa.supabase.co";
+const SUPABASE_KEY="sb_publishable_ADMuRh7tCgL-xFSC3S2DkQ_Ahp5nOj1";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let sectionData=[];
 
-const imageInput = document.getElementById("images");
-
-imageInput.addEventListener("change", () => {
-  const preview = document.getElementById("preview");
-  preview.replaceChildren();
-
-  const files = Array.from(imageInput.files);
-
-  if(files.some(f => !f.type.startsWith("image/") || f.size > 5*1024*1024)){
-    alert("Please select image files only. Each image must be 5 MB or smaller.");
-    imageInput.value = "";
-    return;
-  }
-
-  files.forEach(file => {
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.alt = "Image preview";
-    preview.appendChild(img);
-  });
-});
-
-async function login(){
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const msg = document.getElementById("loginMessage");
-
-  if(email !== ADMIN_EMAIL){
-    msg.textContent = "This email is not authorized.";
-    return;
-  }
-
-  msg.textContent = "Signing in...";
-
-  const {error} = await db.auth.signInWithPassword({email,password});
-
-  if(error){
-    msg.textContent = error.message;
-    return;
-  }
-
-  await checkSession();
+function showTab(id,btn){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+ if(id==='pages')loadPages();
+ if(id==='products')loadProducts();
 }
 
-async function checkSession(){
-  const {data:{session}} = await db.auth.getSession();
-
-  if(session && session.user.email.toLowerCase() === ADMIN_EMAIL){
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-    loadProducts();
-  }else{
-    document.getElementById("dashboard").classList.add("hidden");
-    document.getElementById("login").classList.remove("hidden");
-  }
+async function login(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){document.getElementById('loginMessage').textContent=error.message;return}
+ if(data.user.email.toLowerCase()!=='centralexpo@outlook.com'){
+  await db.auth.signOut();
+  document.getElementById('loginMessage').textContent='Not authorized';
+  return;
+ }
+ currentUser=data.user;
+ openDashboard();
 }
 
 async function logout(){
-  await db.auth.signOut();
-  checkSession();
+ await db.auth.signOut();
+ location.reload();
 }
 
-async function addProduct(){
-  const msg = document.getElementById("message");
-  const name = document.getElementById("name").value.trim();
-  const files = Array.from(imageInput.files);
+async function openDashboard(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+ document.getElementById('welcome').textContent='Logged in: '+currentUser.email;
+ await loadSettings();
+ await loadPages();
+ await loadProducts();
+}
 
-  if(!name){
-    msg.textContent = "Please enter a product name.";
-    return;
-  }
+async function checkSession(){
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  currentUser=data.session.user;
+  if(currentUser.email.toLowerCase()==='centralexpo@outlook.com')openDashboard();
+  else await db.auth.signOut();
+ }
+}
+checkSession();
 
-  if(files.some(f => !f.type.startsWith("image/") || f.size > 5*1024*1024)){
-    msg.textContent = "Each image must be an image file under 5 MB.";
-    return;
-  }
+async function loadSettings(){
+ const {data,error}=await db.from('site_settings').select('*').eq('id',1).maybeSingle();
+ if(error){document.getElementById('settingsMessage').textContent=error.message;return}
+ const s=data?.settings||{};
+ const fields={
+ brand:'brand',slogan:'slogan',color1:'color1',color2:'color2',
+ headline_en:'headline_en',headline_ar:'headline_ar',
+ description_en:'description_en',description_ar:'description_ar',
+ banner_url:'banner_url',whatsapp:'whatsapp',contact_email:'contact_email',
+ location:'location',delivery:'delivery',instagram:'instagram',
+ facebook:'facebook',tiktok:'tiktok',snapchat:'snapchat'
+ };
+ Object.entries(fields).forEach(([id,key])=>{
+  if(s[key]!==undefined)document.getElementById(id).value=s[key];
+ });
+}
 
-  msg.textContent = "Uploading images...";
+async function saveSettings(){
+ const keys=['brand','slogan','color1','color2','headline_en','headline_ar',
+ 'description_en','description_ar','banner_url','whatsapp','contact_email',
+ 'location','delivery','instagram','facebook','tiktok','snapchat'];
+ const settings={};
+ keys.forEach(k=>settings[k]=document.getElementById(k).value.trim());
+ const {error}=await db.from('site_settings').upsert({
+  id:1,settings,updated_at:new Date().toISOString()
+ });
+ document.getElementById('settingsMessage').textContent=
+ error?'Error: '+error.message:'Settings saved successfully!';
+}
 
-  const imageUrls = [];
+function addSection(section={}){
+ const id='sec'+Date.now()+Math.random().toString(16).slice(2);
+ sectionData.push({id,...section});
+ renderSections();
+}
 
-  for(let i=0; i<files.length; i++){
-    const file = files[i];
-    const ext = file.name.split(".").pop().toLowerCase();
-    const path = Date.now() + "-" + crypto.randomUUID() + "." + ext;
-
-    const {error:uploadError} = await db.storage
-      .from("product-images")
-      .upload(path,file,{
-        contentType:file.type,
-        cacheControl:"3600",
-        upsert:false
-      });
-
-    if(uploadError){
-      msg.textContent = "Image upload failed: " + uploadError.message;
-      return;
-    }
-
-    const {data} = db.storage
-      .from("product-images")
-      .getPublicUrl(path);
-
-    imageUrls.push(data.publicUrl);
-  }
-
-  const rawPrice = document.getElementById("price").value;
-  const rawStock = document.getElementById("stock").value;
-
-  const sizes = document.getElementById("sizes").value
-    .split(",").map(x=>x.trim()).filter(Boolean);
-
-  const product = {
-    name,
-    category:document.getElementById("category").value,
-    description:document.getElementById("description").value.trim(),
-    price:rawPrice === "" ? null : Number(rawPrice),
-    stock:rawStock === "" ? 0 : Number(rawStock),
-    sizes,
-    image_url:imageUrls[0] || null,
-    image_urls:imageUrls
-  };
-
-  msg.textContent = "Saving product...";
-
-  const {error} = await db.from("products").insert(product);
-
-  if(error){
-    msg.textContent = "Product save failed: " + error.message;
-    return;
-  }
-
-  msg.textContent = "Product and " + imageUrls.length + " image(s) added successfully!";
-
-  ["name","description","price","stock","sizes"].forEach(id=>{
-    document.getElementById(id).value = "";
+function renderSections(){
+ const root=document.getElementById('sections');
+ root.innerHTML='';
+ sectionData.forEach((s,i)=>{
+  const div=document.createElement('div');
+  div.className='item';
+  div.innerHTML=`
+   <strong>Section ${i+1}</strong>
+   <label>Section type</label>
+   <select data-field="type">
+    <option value="text">Text</option>
+    <option value="image">Image</option>
+    <option value="hero">Hero / Banner</option>
+    <option value="products">Products</option>
+    <option value="contact">Contact</option>
+    <option value="button">Call to action</option>
+   </select>
+   <label>Heading — English</label><input data-field="heading_en">
+   <label>Heading — Arabic</label><input data-field="heading_ar">
+   <label>Text — English</label><textarea data-field="text_en"></textarea>
+   <label>Text — Arabic</label><textarea data-field="text_ar"></textarea>
+   <label>Image URL</label><input data-field="image_url">
+   <label>Button text — English</label><input data-field="button_en">
+   <label>Button text — Arabic</label><input data-field="button_ar">
+   <label>Button link</label><input data-field="button_url">
+   <button class="danger">Delete Section</button>`;
+  const select=div.querySelector('[data-field="type"]');
+  Object.keys(s).forEach(k=>{
+   const el=div.querySelector('[data-field="'+k+'"]');
+   if(el)el.value=s[k]||'';
   });
+  select.value=s.type||'text';
+  div.querySelectorAll('[data-field]').forEach(el=>{
+   el.addEventListener('input',()=>s[el.dataset.field]=el.value);
+   el.addEventListener('change',()=>s[el.dataset.field]=el.value);
+  });
+  div.querySelector('button').onclick=()=>{
+   sectionData=sectionData.filter(x=>x.id!==s.id);
+   renderSections();
+  };
+  root.appendChild(div);
+ });
+}
 
-  imageInput.value = "";
-  document.getElementById("preview").replaceChildren();
+function clearPage(){
+ document.getElementById('page_id').value='';
+ document.getElementById('page_slug').value='';
+ document.getElementById('page_title_en').value='';
+ document.getElementById('page_title_ar').value='';
+ document.getElementById('page_published').checked=false;
+ sectionData=[];
+ renderSections();
+}
 
-  loadProducts();
+async function loadPages(){
+ const {data,error}=await db.from('site_pages').select('*').order('sort_order');
+ const root=document.getElementById('pageList');
+ if(error){root.textContent=error.message;return}
+ root.innerHTML='';
+ (data||[]).forEach(p=>{
+  const div=document.createElement('div');div.className='item';
+  const title=document.createElement('strong');
+  title.textContent=p.title_en||p.slug;
+  const status=document.createElement('p');
+  status.textContent=p.is_published?'Published':'Draft';
+  const edit=document.createElement('button');edit.textContent='Edit';
+  edit.onclick=()=>editPage(p);
+  const del=document.createElement('button');del.textContent='Delete';del.className='danger';
+  del.onclick=()=>deletePage(p.id);
+  div.append(title,status,edit,del);root.appendChild(div);
+ });
+ if(!data?.length)root.textContent='No pages created yet.';
+}
+
+function editPage(p){
+ document.getElementById('page_id').value=p.id;
+ document.getElementById('page_slug').value=p.slug;
+ document.getElementById('page_title_en').value=p.title_en||'';
+ document.getElementById('page_title_ar').value=p.title_ar||'';
+ document.getElementById('page_published').checked=!!p.is_published;
+ sectionData=(p.content||[]).map(x=>({id:'sec'+Math.random(),...x}));
+ renderSections();
+ document.getElementById('pages').scrollIntoView({behavior:'smooth'});
+}
+
+async function savePage(){
+ const id=document.getElementById('page_id').value;
+ const slug=document.getElementById('page_slug').value.trim().toLowerCase();
+ if(!slug){alert('Please enter a page URL name');return}
+ const payload={
+  slug,
+  title_en:document.getElementById('page_title_en').value.trim(),
+  title_ar:document.getElementById('page_title_ar').value.trim(),
+  content:sectionData.map(({id,...rest})=>rest),
+  is_published:document.getElementById('page_published').checked,
+  updated_at:new Date().toISOString()
+ };
+ const result=id
+  ?await db.from('site_pages').update(payload).eq('id',id)
+  :await db.from('site_pages').insert(payload);
+ document.getElementById('pageMessage').textContent=
+ result.error?'Error: '+result.error.message:'Page saved successfully!';
+ if(!result.error){clearPage();loadPages()}
+}
+
+async function deletePage(id){
+ if(!confirm('Delete this page?'))return;
+ const {error}=await db.from('site_pages').delete().eq('id',id);
+ if(error)alert(error.message);else loadPages();
+}
+
+function clearProduct(){
+ ['product_id','product_name','product_description','product_price','product_stock']
+ .forEach(id=>document.getElementById(id).value='');
+ document.getElementById('product_sizes').value='100g, 250g, 500g, 1kg, 5kg';
+ document.getElementById('product_images').value='';
 }
 
 async function loadProducts(){
-  const area = document.getElementById("products");
-  area.textContent = "Loading products...";
-
-  const {data,error} = await db.from("products")
-    .select("*").order("created_at",{ascending:false});
-
-  if(error){
-    area.textContent = "Could not load products: " + error.message;
-    return;
-  }
-
-  area.replaceChildren();
-
-  if(!data.length){
-    area.textContent = "No products added yet.";
-    return;
-  }
-
-  data.forEach(product=>{
-    const item = document.createElement("div");
-    item.className = "product";
-
-    const photos = Array.isArray(product.image_urls) && product.image_urls.length
-      ? product.image_urls
-      : (product.image_url ? [product.image_url] : []);
-
-    photos.forEach(url=>{
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = product.name;
-      item.appendChild(img);
-    });
-
-    const title = document.createElement("p");
-    title.textContent = product.name + " — " + product.category;
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Price: " + (product.price ?? "Not set") +
-      " SAR | Stock: " + (product.stock ?? 0);
-
-    const edit = document.createElement("button");
-    edit.className = "secondary";
-    edit.textContent = "Edit price and stock";
-    edit.onclick = ()=>editProduct(product);
-
-    const del = document.createElement("button");
-    del.className = "delete";
-    del.textContent = "Delete product";
-    del.onclick = ()=>deleteProduct(product.id,product.name);
-
-    item.append(title,details,edit,del);
-    area.appendChild(item);
-  });
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ const root=document.getElementById('productList');
+ if(error){root.textContent=error.message;return}
+ root.innerHTML='';
+ (data||[]).forEach(p=>{
+  const div=document.createElement('div');div.className='item';
+  const title=document.createElement('strong');title.textContent=p.name;
+  const info=document.createElement('p');
+  info.textContent=p.category+' | SAR '+(p.price??'Price on request')+' | Stock: '+(p.stock??0);
+  const edit=document.createElement('button');edit.textContent='Edit';
+  edit.onclick=()=>editProduct(p);
+  const del=document.createElement('button');del.textContent='Delete';del.className='danger';
+  del.onclick=()=>deleteProduct(p.id);
+  div.append(title,info,edit,del);root.appendChild(div);
+ });
+ if(!data?.length)root.textContent='No products yet.';
 }
 
-async function editProduct(product){
-  const price = prompt("Enter new price in SAR:",product.price ?? "");
-  if(price === null) return;
-
-  const stock = prompt("Enter new stock quantity:",product.stock ?? 0);
-  if(stock === null) return;
-
-  if(price.trim() !== "" && (!Number.isFinite(Number(price)) || Number(price)<0)){
-    alert("Enter a valid price.");
-    return;
-  }
-
-  if(!Number.isInteger(Number(stock)) || Number(stock)<0){
-    alert("Enter a valid stock quantity.");
-    return;
-  }
-
-  const {error} = await db.from("products").update({
-    price:price.trim()==="" ? null : Number(price),
-    stock:Number(stock)
-  }).eq("id",product.id);
-
-  if(error) alert("Update failed: " + error.message);
-  else loadProducts();
+function editProduct(p){
+ document.getElementById('product_id').value=p.id;
+ document.getElementById('product_name').value=p.name||'';
+ document.getElementById('product_category').value=p.category||'Tea';
+ document.getElementById('product_description').value=p.description||'';
+ document.getElementById('product_price').value=p.price??'';
+ document.getElementById('product_stock').value=p.stock??0;
+ document.getElementById('product_sizes').value=(p.sizes||[]).join(', ');
+ document.getElementById('products').scrollIntoView({behavior:'smooth'});
 }
 
-async function deleteProduct(id,name){
-  if(!confirm("Delete " + name + "?")) return;
-
-  const {error} = await db.from("products").delete().eq("id",id);
-
-  if(error) alert("Delete failed: " + error.message);
-  else loadProducts();
+async function saveProduct(){
+ const msg=document.getElementById('productMessage');
+ msg.textContent='Saving...';
+ const id=document.getElementById('product_id').value;
+ let imageUrls=[];
+ const files=[...document.getElementById('product_images').files];
+ for(const file of files){
+  if(file.size>5*1024*1024){msg.textContent='Each image must be under 5 MB.';return}
+  const safe=file.name.replace(/[^a-zA-Z0-9.-]/g,'');
+  const path=Date.now()+''+Math.random().toString(36).slice(2)+''+safe;
+  const {error:uploadError}=await db.storage.from('product-images').upload(path,file);
+  if(uploadError){msg.textContent='Image upload error: '+uploadError.message;return}
+  const {data}=db.storage.from('product-images').getPublicUrl(path);
+  imageUrls.push(data.publicUrl);
+ }
+ const payload={
+  name:document.getElementById('product_name').value.trim(),
+  category:document.getElementById('product_category').value,
+  description:document.getElementById('product_description').value.trim(),
+  price:document.getElementById('product_price').value||null,
+  stock:Number(document.getElementById('product_stock').value||0),
+  sizes:document.getElementById('product_sizes').value.split(',').map(x=>x.trim()).filter(Boolean),
+  is_active:true
+ };
+ if(!payload.name){msg.textContent='Enter a product name.';return}
+ if(imageUrls.length){
+  payload.image_urls=imageUrls;
+  payload.image_url=imageUrls[0];
+ }
+ const result=id
+  ?await db.from('products').update(payload).eq('id',id)
+  :await db.from('products').insert(payload);
+ msg.textContent=result.error?'Error: '+result.error.message:'Product saved successfully!';
+ if(!result.error){clearProduct();loadProducts()}
 }
 
-checkSession();
+async function deleteProduct(id){
+ if(!confirm('Delete this product?'))return;
+ const {error}=await db.from('products').delete().eq('id',id);
+ if(error)alert(error.message);else loadProducts();
+}
 </script>
 </body>
 </html>
