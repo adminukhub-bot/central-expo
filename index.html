@@ -13,11 +13,12 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;background:#faf9f6;color:#222}
+button{cursor:pointer;border:0;font-family:inherit}
 header{background:#111;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
 .logo{font-size:25px;font-weight:bold;color:var(--gold);letter-spacing:2px}
 nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-nav button,.langbtn{background:transparent;color:white;font-size:14px;padding:9px}
-nav button:hover{color:var(--gold)}
+nav a,nav button{background:transparent;color:white;font-size:14px;padding:9px;text-decoration:none}
+nav a:hover,nav button:hover{color:var(--gold)}
 .cartbtn{background:var(--gold);color:#111;padding:11px 16px;border-radius:5px;font-weight:bold}
 .hero{background:linear-gradient(#0009,#000b),url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;text-align:center;padding:95px 15px}
 .hero h1{font-size:clamp(30px,5vw,52px);color:#e5c477;margin:0 0 16px}
@@ -61,13 +62,17 @@ a{color:#9b762c}
 label{font-size:14px;font-weight:bold}
 .checkoutbtn{width:100%;background:#159447;color:white;padding:15px;border-radius:5px;font-size:16px;font-weight:bold}
 .empty{text-align:center;color:#777;padding:30px}
-.info-section{background:#fff;padding:45px 20px;margin:25px auto;max-width:1100px;border-radius:8px;box-shadow:0 3px 14px #0000000b}
+.info-section{background:#fff;padding:45px 25px;margin:25px auto;max-width:1100px;border-radius:8px;box-shadow:0 3px 14px #0000000b}
 .info-section p{line-height:2;color:#555;text-align:center;max-width:850px;margin:15px auto}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:25px auto}
 .contact-card{background:#f7f3e9;border:1px solid #eadbb8;padding:22px;border-radius:8px;text-align:center;line-height:1.8}
 .contact-card h3{color:#9b762c}
+.page-heading{text-align:center;background:linear-gradient(#0009,#000b),url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1600&q=85') center/cover;padding:65px 15px;color:white}
+.page-heading h1{color:#e5c477;font-size:clamp(30px,5vw,45px)}
+.back-home{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:bold;margin-top:20px}
 [dir=rtl] body{text-align:right}
 [dir=rtl] .close{right:auto;left:14px}
+[hidden]{display:none!important}
 @media(max-width:600px){
  header{justify-content:center}
  nav{justify-content:center}
@@ -78,6 +83,7 @@ label{font-size:14px;font-weight:bold}
  .product h3{font-size:15px}
  .product-actions{flex-direction:column}
  .section{padding:30px 12px}
+ .info-section{padding:25px 15px}
 }
 </style>
 </head>
@@ -87,22 +93,25 @@ label{font-size:14px;font-weight:bold}
 <header>
   <div class="logo">CENTRAL EXPO</div>
   <nav>
-    <button onclick="scrollToSection('home')" data-en="Home" data-ar="الرئيسية">Home</button>
-    <button onclick="scrollToSection('shop')" data-en="Products" data-ar="المنتجات">Products</button>
-    <button onclick="scrollToSection('about')" data-en="About Us" data-ar="من نحن">About Us</button>
-    <button onclick="scrollToSection('contact')" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</button>
+    <a href="#home" onclick="showPage('home')" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#shop" onclick="showPage('shop')" data-en="Products" data-ar="المنتجات">Products</a>
+    <a href="#about" onclick="showPage('about')" data-en="About Us" data-ar="من نحن">About Us</a>
+    <a href="#contact" onclick="showPage('contact')" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</a>
     <button class="langbtn" onclick="toggleLanguage()">العربية / EN</button>
     <button class="cartbtn" onclick="openCart()">🛒 <span data-en="Cart" data-ar="السلة">Cart</span> (<span id="cartCount">0</span>)</button>
   </nav>
 </header>
 
-<section class="hero" id="home">
+<!-- HOME PAGE -->
+<main id="homePage">
+
+<section class="hero">
   <h1>Bringing the World's Finest Flavours to Your Doorstep</h1>
   <p data-en="Premium Tea • Finest Coffee • Authentic Spices<br>Experience Quality. Taste Excellence."
      data-ar="أجود أنواع الشاي • أفضل أنواع القهوة • التوابل الأصيلة<br>جودة استثنائية ومذاق رائع">
     Premium Tea • Finest Coffee • Authentic Spices<br>Experience Quality. Taste Excellence.
   </p>
-  <button class="goldbtn" onclick="scrollToSection('shop')" data-en="Explore Products" data-ar="تصفح المنتجات">Explore Products</button>
+  <button class="goldbtn" onclick="showPage('shop')" data-en="Explore Products" data-ar="تصفح المنتجات">Explore Products</button>
 </section>
 
 <section class="section" id="shop">
@@ -124,48 +133,80 @@ label{font-size:14px;font-weight:bold}
   <div class="products" id="products"></div>
 </section>
 
-<!-- ABOUT US -->
-<section class="section" id="about">
-  <div class="info-section">
-    <h2 data-en="About CENTRAL EXPO" data-ar="عن سنترال إكسبو">About CENTRAL EXPO</h2>
-    <p data-en="CENTRAL EXPO brings the world's finest flavours to your doorstep. We offer premium tea, finest coffee and authentic spices, with a focus on quality, value and customer satisfaction."
-       data-ar="تقدم سنترال إكسبو أجود النكهات العالمية إلى باب منزلك. نوفر الشاي الفاخر والقهوة الممتازة والتوابل الأصيلة مع التركيز على الجودة والقيمة ورضا العملاء.">
-      CENTRAL EXPO brings the world's finest flavours to your doorstep. We offer premium tea, finest coffee and authentic spices, with a focus on quality, value and customer satisfaction.
-    </p>
-    <p data-en="Our goal is to connect customers with carefully selected products from trusted sources and provide a convenient shopping experience in Saudi Arabia."
-       data-ar="هدفنا هو ربط العملاء بمنتجات مختارة بعناية من مصادر موثوقة وتوفير تجربة تسوق مريحة في المملكة العربية السعودية.">
-      Our goal is to connect customers with carefully selected products from trusted sources and provide a convenient shopping experience in Saudi Arabia.
-    </p>
-    <p><strong>Premium Tea • Finest Coffee • Authentic Spices</strong></p>
-  </div>
-</section>
+</main>
 
-<!-- CONTACT US -->
-<section class="section" id="contact">
-  <div class="info-section">
-    <h2 data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h2>
-    <p data-en="We would love to hear from you. Contact our team for product enquiries and orders."
-       data-ar="يسعدنا التواصل معكم. يرجى الاتصال بفريقنا للاستفسار عن المنتجات والطلبات.">
-      We would love to hear from you. Contact our team for product enquiries and orders.
+<!-- ABOUT US PAGE -->
+<main id="aboutPage" hidden>
+  <section class="page-heading">
+    <h1 data-en="About CENTRAL EXPO" data-ar="عن سنترال إكسبو">About CENTRAL EXPO</h1>
+    <p data-en="Bringing the World's Finest Flavours to Your Doorstep"
+       data-ar="نقدم أجود النكهات العالمية إلى باب منزلك">
+       Bringing the World's Finest Flavours to Your Doorstep
     </p>
+  </section>
 
-    <div class="contact-grid">
-      <div class="contact-card">
-        <h3 data-en="Saudi Arabia" data-ar="المملكة العربية السعودية">Saudi Arabia</h3>
-        <p>Jeddah, Saudi Arabia</p>
-        <p>WhatsApp: <a href="https://wa.me/966557124062">+966 55 712 4062</a></p>
-        <p>Email: <a href="mailto:centralexpo@outlook.com">centralexpo@outlook.com</a></p>
-      </div>
+  <section class="section">
+    <div class="info-section">
+      <h2 data-en="Who We Are" data-ar="من نحن">Who We Are</h2>
+      <p data-en="CENTRAL EXPO brings the world's finest flavours to your doorstep. We offer premium tea, finest coffee and authentic spices, with a focus on quality, value and customer satisfaction."
+         data-ar="تقدم سنترال إكسبو أجود النكهات العالمية إلى باب منزلك. نوفر الشاي الفاخر والقهوة الممتازة والتوابل الأصيلة مع التركيز على الجودة والقيمة ورضا العملاء.">
+        CENTRAL EXPO brings the world's finest flavours to your doorstep. We offer premium tea, finest coffee and authentic spices, with a focus on quality, value and customer satisfaction.
+      </p>
 
-      <div class="contact-card">
-        <h3 data-en="Sri Lanka Head Office" data-ar="المكتب الرئيسي في سريلانكا">Sri Lanka Head Office</h3>
-        <p><strong>Central Expo International (PVT) Limited</strong></p>
-        <p>Gampolawela, Gampola, Sri Lanka 20500</p>
-        <p>Phone: <a href="tel:+94814906251">+94 81 490 6251</a></p>
+      <h2 data-en="Our Mission" data-ar="مهمتنا">Our Mission</h2>
+      <p data-en="Our goal is to connect customers with carefully selected products from trusted sources and provide a convenient shopping experience in Saudi Arabia."
+         data-ar="هدفنا هو ربط العملاء بمنتجات مختارة بعناية من مصادر موثوقة وتوفير تجربة تسوق مريحة في المملكة العربية السعودية.">
+        Our goal is to connect customers with carefully selected products from trusted sources and provide a convenient shopping experience in Saudi Arabia.
+      </p>
+
+      <h2 data-en="Our Promise" data-ar="وعدنا">Our Promise</h2>
+      <p data-en="We are committed to quality products, reliable service and customer satisfaction. Every order matters to us."
+         data-ar="نلتزم بتقديم منتجات عالية الجودة وخدمة موثوقة ورضا العملاء. كل طلب يهمنا.">
+        We are committed to quality products, reliable service and customer satisfaction. Every order matters to us.
+      </p>
+
+      <p><strong>Premium Tea • Finest Coffee • Authentic Spices</strong></p>
+      <center><button class="goldbtn" onclick="showPage('shop')" data-en="Explore Products" data-ar="تصفح المنتجات">Explore Products</button></center>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT US PAGE -->
+<main id="contactPage" hidden>
+  <section class="page-heading">
+    <h1 data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h1>
+    <p data-en="We would love to hear from you"
+       data-ar="يسعدنا التواصل معكم">We would love to hear from you</p>
+  </section>
+
+  <section class="section">
+    <div class="info-section">
+      <h2 data-en="Get in Touch" data-ar="تواصل معنا">Get in Touch</h2>
+      <p data-en="Contact our team for product enquiries, orders and business opportunities."
+         data-ar="تواصلوا مع فريقنا للاستفسار عن المنتجات والطلبات وفرص التعاون التجاري.">
+        Contact our team for product enquiries, orders and business opportunities.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 data-en="Saudi Arabia" data-ar="المملكة العربية السعودية">Saudi Arabia</h3>
+          <p>Jeddah, Saudi Arabia</p>
+          <p>WhatsApp: <a href="https://wa.me/966557124062">+966 55 712 4062</a></p>
+          <p>Email: <a href="mailto:centralexpo@outlook.com">centralexpo@outlook.com</a></p>
+          <a class="back-home" href="https://wa.me/966557124062" style="display:inline-block"
+             data-en="Chat on WhatsApp" data-ar="تواصل عبر واتساب">Chat on WhatsApp</a>
+        </div>
+
+        <div class="contact-card">
+          <h3 data-en="Sri Lanka Head Office" data-ar="المكتب الرئيسي في سريلانكا">Sri Lanka Head Office</h3>
+          <p><strong>Central Expo International (PVT) Limited</strong></p>
+          <p>Gampolawela, Gampola, Sri Lanka 20500</p>
+          <p>Phone: <a href="tel:+94814906251">+94 81 490 6251</a></p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
   <strong>CENTRAL EXPO</strong><br>
@@ -246,6 +287,54 @@ try {
   cart = [];
 }
 
+/* PAGE NAVIGATION */
+function showPage(page){
+  if(!["home","shop","about","contact"].includes(page)) page="home";
+
+  document.getElementById("homePage").hidden=!(page==="home"||page==="shop");
+  document.getElementById("aboutPage").hidden=page!=="about";
+  document.getElementById("contactPage").hidden=page!=="contact";
+
+  if(page==="shop"){
+    setTimeout(()=>{
+      document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+    },50);
+  }else{
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  const hash=page==="home"?"home":page;
+  if(location.hash!=="#"+hash){
+    history.pushState(null,"","#"+hash);
+  }
+
+  if(page==="home") window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function loadPageFromHash(){
+  const page=location.hash.replace("#","")||"home";
+  if(page==="about"||page==="contact"||page==="shop"||page==="home"){
+    showPageWithoutHistory(page);
+  }else{
+    showPageWithoutHistory("home");
+  }
+}
+
+function showPageWithoutHistory(page){
+  document.getElementById("homePage").hidden=!(page==="home"||page==="shop");
+  document.getElementById("aboutPage").hidden=page!=="about";
+  document.getElementById("contactPage").hidden=page!=="contact";
+
+  if(page==="shop"){
+    setTimeout(()=>document.getElementById("shop").scrollIntoView(),50);
+  }else{
+    window.scrollTo(0,0);
+  }
+}
+
+window.addEventListener("hashchange",loadPageFromHash);
+window.addEventListener("popstate",loadPageFromHash);
+
 function val(obj,keys,def=""){
   for(const k of keys){
     if(obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
@@ -321,17 +410,13 @@ function applyLanguage(){
   document.getElementById("search").placeholder=t("Search products...","ابحث عن المنتجات...");
   renderProducts();
   updateCartCount();
+  renderCart();
 }
 
 function toggleLanguage(){
   language=language==="en"?"ar":"en";
   localStorage.setItem("ce_language",language);
   applyLanguage();
-}
-
-function scrollToSection(id){
-  const element=document.getElementById(id);
-  if(element) element.scrollIntoView({behavior:"smooth"});
 }
 
 /* PRODUCT CATEGORIES */
@@ -695,6 +780,7 @@ function submitOrder(event){
 /* START WEBSITE */
 updateCartCount();
 applyLanguage();
+loadPageFromHash();
 loadProducts();
 </script>
 
