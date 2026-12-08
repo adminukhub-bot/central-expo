@@ -352,37 +352,19 @@ async function supabaseGet(table,query){
   }finally{clearTimeout(timer);}
 }
 
-/* Try the exact Products table name first, then lowercase products. */
+/* Restored original Products loading function. */
 async function loadProducts(){
-  const grid=$("productGrid");
-  grid.innerHTML='<div class="loading">Loading products...</div>';
-  let lastError=null;
-  const tableNames=["Products","products"];
-  for(const tableName of tableNames){
-    try{
-      const data=await supabaseGet(tableName,"select=*");
-      if(!Array.isArray(data))throw new Error("The Products table did not return a product list.");
-      products=data.map(normalizeProduct).filter(p=>{
-        if(p.id===undefined||p.id===null)return false;
-        if(p.is_active===undefined||p.is_active===null||p.is_active==="")return true;
-        return p.is_active===true||p.is_active===1||String(p.is_active).toLowerCase()==="true"||String(p.is_active)==="1";
-      });
-      products.sort((a,b)=>{
-        const da=Date.parse(a.created_at||"")||0;
-        const db=Date.parse(b.created_at||"")||0;
-        return db-da;
-      });
-      renderProducts();
-      const sharedId=new URLSearchParams(location.hash.slice(1)).get("product");
-      if(sharedId)openProductDetails(sharedId);
-      return;
-    }catch(err){
-      lastError=err;
-      console.warn("Could not load Supabase table:",tableName,err);
-    }
+  const grid=$("productGrid");grid.innerHTML='<div class="loading">Loading products...</div>';
+  try{
+    const data=await supabaseGet("products","select=*&is_active=eq.true&order=created_at.desc");
+    products=Array.isArray(data)?data:[];
+    renderProducts();
+    const sharedId=new URLSearchParams(location.hash.slice(1)).get("product");
+    if(sharedId)openProductDetails(sharedId);
+  }catch(err){
+    console.error("CENTRAL EXPO product loading failed:",err);
+    grid.innerHTML='<div class="error"><b>Products could not load.</b><br>'+safe(err.message||String(err))+'<br><br>Please check Supabase connection, table permissions and product status.</div>';
   }
-  console.error("CENTRAL EXPO product loading failed:",lastError);
-  grid.innerHTML='<div class="error"><b>Products could not load.</b><br>'+safe(lastError?.message||"Please check the Supabase table name, column names and permissions.")+'<br><br>Expected table name: Products or products. Check that the publishable key has permission to read the table.</div>';
 }
 function productImages(p){
   let a=Array.isArray(p.image_urls)?p.image_urls:[];
