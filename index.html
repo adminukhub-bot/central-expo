@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 <style>
 :root{--brown:#0B1F3A;--green:#0B1F3A;--gold:#C0C0C0;--ivory:#F5F7FA;--silver:#C0C0C0}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--brown);font-family:Arial,sans-serif}
+#stickyHeader{position:sticky;top:0;z-index:10001;width:100%;box-shadow:0 4px 14px #07172b22}
 header{background:var(--brown);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:800;letter-spacing:2px}nav{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-size:14px}button,.btn{background:var(--green);color:#fff;border:0;border-radius:7px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}
@@ -25,14 +27,14 @@ section{padding:38px 6%}.section-title{text-align:center;font-size:29px;margin:0
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.info-card{background:white;padding:20px;border-radius:10px}
 .custom-section{background:#fff;margin:16px 6%;padding:25px;border-radius:10px}.custom-section h2{text-align:center}.custom-section p{line-height:1.7;white-space:pre-line}.custom-section img{max-width:100%;max-height:380px;display:block;margin:12px auto}
 #pageView{display:none}.loading,.empty{text-align:center;padding:30px}.error{background:#fff0ee;color:#9b2020;padding:15px;border-radius:8px;overflow-wrap:anywhere}
-.modal{display:none;position:fixed;inset:0;z-index:9999;background:#000b;padding:14px;overflow:auto;align-items:center;justify-content:center}
+.modal{display:none;position:fixed;inset:0;z-index:20000;background:#000b;padding:14px;overflow:auto;align-items:center;justify-content:center}
 .modal.open{display:flex}.modal-box{background:#fff;width:100%;max-width:720px;max-height:94vh;overflow:auto;padding:20px;border-radius:13px}
 .close{float:right;background:var(--brown);border-radius:50%;width:38px;height:38px;padding:0;font-size:23px}.modal-main{clear:both;width:100%;height:280px;object-fit:contain;background:#f2eee6;border-radius:8px}
 .gallery{display:flex;gap:8px;overflow:auto;padding:9px 0}.gallery img{width:62px;height:62px;object-fit:contain;border:1px solid #ccc;border-radius:6px;cursor:pointer}
 .modal-box h2{margin:15px 0 6px}.modal-desc{white-space:pre-line;line-height:1.7}.modal-price{font-size:22px;font-weight:bold;color:var(--green)}
 .modal-box label{display:block;margin-top:12px;font-weight:bold;font-size:14px}.modal-box input,.modal-box select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;margin-top:5px;font-size:15px}
 .order{width:100%;margin-top:16px;padding:14px;font-size:16px}.modal-share{width:100%;margin-top:9px;background:#C0C0C0;color:#0B1F3A;font-weight:700}
-#communityBar{background:linear-gradient(110deg,#07172b,#102b4b 50%,#07172b);color:#fff;padding:13px clamp(10px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,26px);overflow:hidden;border-top:1px solid #c0c0c044;border-bottom:1px solid #c0c0c044;box-shadow:0 5px 18px #07172b22}
+#communityBar{position:relative;background:linear-gradient(110deg,#07172b,#102b4b 50%,#07172b);color:#fff;padding:13px clamp(10px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,26px);overflow:hidden;border-top:1px solid #c0c0c044;border-bottom:1px solid #c0c0c044;box-shadow:0 5px 18px #07172b22}
 .flag-window{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .flag-track{display:flex;align-items:center;gap:clamp(8px,1.3vw,17px);width:max-content;animation:flags-drift-left 34s linear infinite;will-change:transform}
 .flag-window.right .flag-track{animation-name:flags-drift-right}
@@ -83,6 +85,7 @@ footer{background:var(--brown);color:#fff;padding:30px 6%;text-align:center}foot
 </style>
 </head>
 <body>
+<div id="stickyHeader">
 <header>
   <div class="logo" id="brandName">CENTRAL EXPO</div>
   <nav>
@@ -96,7 +99,6 @@ footer{background:var(--brown);color:#fff;padding:30px 6%;text-align:center}foot
     <button id="languageBtn" onclick="toggleLanguage()">العربية</button>
   </nav>
 </header>
-<main id="home">
   <div id="communityBar" aria-label="Global community subscriber count">
     <div class="flag-window left" aria-label="Sri Lanka, Saudi Arabia, United Arab Emirates, Qatar and Kuwait flags">
       <div class="flag-track">
@@ -112,6 +114,8 @@ footer{background:var(--brown);color:#fff;padding:30px 6%;text-align:center}foot
       </div>
     </div>
   </div>
+</div>
+<main id="home">
   <div class="hero" id="hero"><div class="hero-content">
     <h1 id="heroTitle">Discover the Taste of Sri Lanka</h1>
     <p id="heroDescription">Explore our premium selection of tea, coffee and spices, bringing authentic Sri Lankan flavours to Saudi Arabia.</p>
