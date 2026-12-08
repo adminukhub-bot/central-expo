@@ -16,6 +16,17 @@ nav{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-size:14px}
 button,.btn{background:var(--green);color:#fff;border:0;border-radius:7px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}
 #languageBtn{background:var(--gold);color:var(--brown);font-weight:bold}
+
+/* Sticky Navigation + Subscriber Bar */
+#stickyTop{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  width:100%;
+  background:#0B1F3A;
+  box-shadow:0 4px 12px #00000020;
+}
+
 .hero{min-height:350px;padding:55px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#0B1F3AEF,#0B1F3A66),url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1600&q=85') center/cover}
 .hero-content{max-width:650px}
 .hero h1{font-size:clamp(32px,5vw,54px);margin:0 0 12px}
@@ -144,6 +155,10 @@ section{padding:30px 5%}
 </style>
 </head>
 <body>
+
+<!-- STICKY TOP: NAVIGATION + SUBSCRIBER COUNT -->
+<div id="stickyTop">
+
 <header>
   <div class="logo" id="brandName">CENTRAL EXPO</div>
   <nav>
@@ -158,41 +173,45 @@ section{padding:30px 5%}
   </nav>
 </header>
 
-<main id="home">
-  <div id="communityBar" aria-label="Global community subscriber count">
-    <div class="flag-window left" aria-label="Sri Lanka, Saudi Arabia, United Arab Emirates, Qatar and Kuwait flags">
-      <div class="flag-track">
-        <img src="https://flagcdn.com/w80/lk.png" alt="Sri Lanka flag">
-        <img src="https://flagcdn.com/w80/sa.png" alt="Saudi Arabia flag">
-        <img src="https://flagcdn.com/w80/ae.png" alt="United Arab Emirates flag">
-        <img src="https://flagcdn.com/w80/qa.png" alt="Qatar flag">
-        <img src="https://flagcdn.com/w80/kw.png" alt="Kuwait flag">
-        <img src="https://flagcdn.com/w80/lk.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/sa.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/ae.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/qa.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/kw.png" alt="" aria-hidden="true">
-      </div>
-    </div>
-    <div class="community-center">
-      <span class="community-label" data-en="Global Subscribers" data-ar="المشتركون عالمياً">Global Subscribers</span>
-      <span id="communityCount">123,488</span>
-    </div>
-    <div class="flag-window right" aria-label="United Kingdom, Russia, United States, Australia and Germany flags">
-      <div class="flag-track">
-        <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom flag">
-        <img src="https://flagcdn.com/w80/ru.png" alt="Russia flag">
-        <img src="https://flagcdn.com/w80/us.png" alt="United States flag">
-        <img src="https://flagcdn.com/w80/au.png" alt="Australia flag">
-        <img src="https://flagcdn.com/w80/de.png" alt="Germany flag">
-        <img src="https://flagcdn.com/w80/gb.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/ru.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/us.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/au.png" alt="" aria-hidden="true">
-        <img src="https://flagcdn.com/w80/de.png" alt="" aria-hidden="true">
-      </div>
+<div id="communityBar" aria-label="Global community subscriber count">
+  <div class="flag-window left" aria-label="Sri Lanka, Saudi Arabia, United Arab Emirates, Qatar and Kuwait flags">
+    <div class="flag-track">
+      <img src="https://flagcdn.com/w80/lk.png" alt="Sri Lanka flag">
+      <img src="https://flagcdn.com/w80/sa.png" alt="Saudi Arabia flag">
+      <img src="https://flagcdn.com/w80/ae.png" alt="United Arab Emirates flag">
+      <img src="https://flagcdn.com/w80/qa.png" alt="Qatar flag">
+      <img src="https://flagcdn.com/w80/kw.png" alt="Kuwait flag">
+      <img src="https://flagcdn.com/w80/lk.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/sa.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/ae.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/qa.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/kw.png" alt="" aria-hidden="true">
     </div>
   </div>
+  <div class="community-center">
+    <span class="community-label" data-en="Global Subscribers" data-ar="المشتركون عالمياً">Global Subscribers</span>
+    <span id="communityCount">123,488</span>
+  </div>
+  <div class="flag-window right" aria-label="United Kingdom, Russia, United States, Australia and Germany flags">
+    <div class="flag-track">
+      <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom flag">
+      <img src="https://flagcdn.com/w80/ru.png" alt="Russia flag">
+      <img src="https://flagcdn.com/w80/us.png" alt="United States flag">
+      <img src="https://flagcdn.com/w80/au.png" alt="Australia flag">
+      <img src="https://flagcdn.com/w80/de.png" alt="Germany flag">
+      <img src="https://flagcdn.com/w80/gb.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/ru.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/us.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/au.png" alt="" aria-hidden="true">
+      <img src="https://flagcdn.com/w80/de.png" alt="" aria-hidden="true">
+    </div>
+  </div>
+</div>
+
+</div>
+<!-- END STICKY TOP -->
+
+<main id="home">
 
   <div class="hero" id="hero">
     <div class="hero-content">
