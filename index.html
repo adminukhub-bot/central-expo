@@ -306,6 +306,34 @@ function numericPrice(value){
   const n=Number(String(value).replace(/[^0-9.-]/g,""));
   return Number.isFinite(n)?n:null;
 }
+
+/* Normalize column names so both Name and name, Price and price, etc. work. */
+function getField(row,...names){
+  if(!row)return undefined;
+  for(const name of names){
+    if(row[name]!==undefined&&row[name]!==null)return row[name];
+    const found=Object.keys(row).find(k=>k.toLowerCase()===name.toLowerCase());
+    if(found&&row[found]!==undefined&&row[found]!==null)return row[found];
+  }
+  return undefined;
+}
+function normalizeProduct(row){
+  const p={...row};
+  p.id=getField(row,"id","ID","product_id","Product_ID");
+  p.name=getField(row,"name","Name","product_name","Product_Name")||"Unnamed Product";
+  p.category=getField(row,"category","Category")||"";
+  p.description=getField(row,"description","Description")||"";
+  p.price=getField(row,"price","Price","retail_price","Retail_Price");
+  p.wholesale_price=getField(row,"wholesale_price","Wholesale_Price");
+  p.wholesale_min_qty=getField(row,"wholesale_min_qty","Wholesale_Min_Qty");
+  p.sizes=getField(row,"sizes","Sizes","pack_sizes","Pack_Sizes");
+  p.stock=getField(row,"stock","Stock","stocks","Stocks");
+  p.image_url=getField(row,"image_url","Image_URL","image","Image");
+  p.image_urls=getField(row,"image_urls","Image_URLs","gallery","Gallery");
+  p.is_active=getField(row,"is_active","Is_Active","active","Active");
+  p.created_at=getField(row,"created_at","Created_At");
+  return p;
+}
 function wholesaleMin(p){const n=parseInt(p.wholesale_min_qty,10);return Number.isFinite(n)&&n>0?n:DEFAULT_WHOLESALE_MIN_QTY;}
 function hasWholesale(p){return p.wholesale_price!==null&&p.wholesale_price!==undefined&&String(p.wholesale_price).trim()!=="";}
 function priceForType(p,type){return type==="wholesale"?p.wholesale_price:p.price;}
@@ -314,7 +342,7 @@ function priceLabel(type){return type==="wholesale"?(language==="ar"?"سعر ا�
 async function supabaseGet(table,query){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
   try{
-    const response=await fetch(SUPABASE_URL+"/rest/v1/"+table+"?"+query,{
+    const response=await fetch(SUPABASE_URL+"/rest/v1/"+encodeURIComponent(table)+"?"+query,{
       headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,Accept:"application/json"},
       signal:controller.signal
     });
@@ -324,25 +352,53 @@ async function supabaseGet(table,query){
   }finally{clearTimeout(timer);}
 }
 
+/* Try the exact Products table name first, then lowercase products. */
 async function loadProducts(){
-  const grid=$("productGrid");grid.innerHTML='<div class="loading">Loading products...</div>';
-  try{
-    const data=await supabaseGet("products","select=*&is_active=eq.true&order=created_at.desc");
-    products=Array.isArray(data)?data:[];
-    renderProducts();
-    const sharedId=new URLSearchParams(location.hash.slice(1)).get("product");
-    if(sharedId)openProductDetails(sharedId);
-  }catch(err){
-    console.error("CENTRAL EXPO product loading failed:",err);
-    grid.innerHTML='<div class="error"><b>Products could not load.</b><br>'+safe(err.message||String(err))+'<br><br>Please check Supabase connection, table permissions and product status.</div>';
+  const grid=$("productGrid");
+  grid.innerHTML='<div class="loading">Loading products...</div>';
+  let lastError=null;
+  const tableNames=["Products","products"];
+  for(const tableName of tableNames){
+    try{
+      const data=await supabaseGet(tableName,"select=*");
+      if(!Array.isArray(data))throw new Error("The Products table did not return a product list.");
+      products=data.map(normalizeProduct).filter(p=>{
+        if(p.id===undefined||p.id===null)return false;
+        if(p.is_active===undefined||p.is_active===null||p.is_active==="")return true;
+        return p.is_active===true||p.is_active===1||String(p.is_active).toLowerCase()==="true"||String(p.is_active)==="1";
+      });
+      products.sort((a,b)=>{
+        const da=Date.parse(a.created_at||"")||0;
+        const db=Date.parse(b.created_at||"")||0;
+        return db-da;
+      });
+      renderProducts();
+      const sharedId=new URLSearchParams(location.hash.slice(1)).get("product");
+      if(sharedId)openProductDetails(sharedId);
+      return;
+    }catch(err){
+      lastError=err;
+      console.warn("Could not load Supabase table:",tableName,err);
+    }
   }
+  console.error("CENTRAL EXPO product loading failed:",lastError);
+  grid.innerHTML='<div class="error"><b>Products could not load.</b><br>'+safe(lastError?.message||"Please check the Supabase table name, column names and permissions.")+'<br><br>Expected table name: Products or products. Check that the publishable key has permission to read the table.</div>';
 }
 function productImages(p){
   let a=Array.isArray(p.image_urls)?p.image_urls:[];
+  if(typeof p.image_urls==="string"){
+    try{const parsed=JSON.parse(p.image_urls);if(Array.isArray(parsed))a=parsed;}catch(e){a=p.image_urls.split(",").map(x=>x.trim()).filter(Boolean);}
+  }
   if(p.image_url&&!a.includes(p.image_url))a=[p.image_url,...a];
   return a.map(safeUrl).filter(Boolean);
 }
-function sizesOf(p){return Array.isArray(p.sizes)&&p.sizes.length?p.sizes:["100g","250g","500g","1kg","5kg"];}
+function sizesOf(p){
+  if(Array.isArray(p.sizes)&&p.sizes.length)return p.sizes;
+  if(typeof p.sizes==="string"&&p.sizes.trim()){
+    try{const parsed=JSON.parse(p.sizes);if(Array.isArray(parsed))return parsed;}catch(e){return p.sizes.split(",").map(x=>x.trim()).filter(Boolean);}
+  }
+  return ["100g","250g","500g","1kg","5kg"];
+}
 function priceOf(p){return formatPrice(p.price);}
 function stockOf(p){
   let n=Number(p.stock||0);
