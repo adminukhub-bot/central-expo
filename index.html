@@ -6,8 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CENTRAL EXPO | Premium Tea, Coffee & Spices</title>
 <meta name="description" content="Premium Tea, Coffee & Spices – From Sri Lanka to Saudi Arabia">
+
 <style>
-:root{--brown:#0B1F3A;--green:#0B1F3A;--gold:#C0C0C0;--ivory:#F5F7FA;--silver:#C0C0C0}
+:root{
+--brown:#0B1F3A;
+--green:#0B1F3A;
+--gold:#C0C0C0;
+--ivory:#F5F7FA;
+--silver:#C0C0C0
+}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--brown);font-family:Arial,sans-serif}
 header{background:var(--brown);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -40,8 +47,12 @@ section{padding:38px 6%}
 .read{background:#0B1F3A}
 .price{font-size:18px;color:var(--green);font-weight:bold;margin:8px 0}
 .read{width:100%;background:var(--brown);margin-top:auto}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .info-card{background:white;padding:20px;border-radius:10px}
+.office-card{border:1px solid #d8dee8;border-top:4px solid #C0C0C0;box-shadow:0 4px 16px #0B1F3A12;line-height:1.6}
+.office-card h3{color:#0B1F3A;font-size:20px;border-bottom:1px solid #e5e9ef;padding-bottom:12px;margin-top:0}
+.office-card p{line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
+.office-card .btn{margin-top:8px}
 .custom-section{background:#fff;margin:16px 6%;padding:25px;border-radius:10px}
 .custom-section h2{text-align:center}
 .custom-section p{line-height:1.7;white-space:pre-line}
@@ -64,34 +75,46 @@ section{padding:38px 6%}
 .order{width:100%;margin-top:16px;padding:14px;font-size:16px}
 .modal-share{width:100%;margin-top:9px;background:#C0C0C0;color:#0B1F3A;font-weight:700}
 
-/* PREMIUM GLOBAL SUBSCRIBER BAR */
+/* PREMIUM BALANCED GLOBAL SUBSCRIBER BAR */
 #communityBar{
 background:linear-gradient(110deg,#07172b,#102b4b 50%,#07172b);
 color:#fff;
-padding:13px clamp(10px,3vw,34px);
+padding:14px clamp(10px,3vw,34px);
 display:grid;
 grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
 align-items:center;
-gap:clamp(8px,2vw,26px);
+gap:clamp(10px,2vw,26px);
 overflow:hidden;
 border-top:1px solid #c0c0c044;
 border-bottom:1px solid #c0c0c044;
-box-shadow:0 5px 18px #07172b22
+box-shadow:0 5px 18px #07172b22;
 }
+
 .flag-window{
+width:100%;
 min-width:0;
 overflow:hidden;
-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)
+mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
 }
+
 .flag-track{
 display:flex;
+width:max-content;
+will-change:transform;
+animation:flags-left 36s linear infinite;
+}
+
+.flag-window.right .flag-track{animation-name:flags-right}
+
+.flag-group{
+display:flex;
+flex:0 0 auto;
 align-items:center;
 gap:clamp(8px,1.3vw,17px);
-width:max-content;
-animation:flags-drift-left 34s linear infinite;
-will-change:transform
+padding-right:clamp(8px,1.3vw,17px);
 }
-.flag-window.right .flag-track{animation-name:flags-drift-right}
+
 .flag-track img{
 display:block;
 width:clamp(27px,3vw,42px);
@@ -100,17 +123,26 @@ object-fit:cover;
 border-radius:3px;
 border:1px solid #ffffff75;
 box-shadow:0 2px 7px #0005;
-flex:0 0 auto
+flex:0 0 auto;
 }
-.community-center{text-align:center;white-space:nowrap;min-width:max-content}
+
+.community-center{
+text-align:center;
+white-space:nowrap;
+min-width:max-content;
+position:relative;
+z-index:1;
+}
+
 .community-label{
 display:block;
 font-size:clamp(9px,1vw,12px);
 letter-spacing:2px;
 text-transform:uppercase;
 color:#d8dee8;
-margin-bottom:3px
+margin-bottom:4px;
 }
+
 #communityCount{
 font-variant-numeric:tabular-nums;
 font-size:clamp(20px,2.3vw,30px);
@@ -118,26 +150,23 @@ line-height:1.1;
 font-weight:800;
 letter-spacing:.6px;
 color:#d5d7dc;
-text-shadow:0 0 14px #c0c0c055
+text-shadow:0 0 14px #c0c0c055;
 }
-@keyframes flags-drift-left{
+
+@keyframes flags-left{
 from{transform:translateX(0)}
 to{transform:translateX(-50%)}
 }
-@keyframes flags-drift-right{
+
+@keyframes flags-right{
 from{transform:translateX(-50%)}
 to{transform:translateX(0)}
 }
+
 @media(prefers-reduced-motion:reduce){
 .flag-track{animation:none}
 }
-@media(max-width:520px){
-#communityBar{gap:5px;padding:11px 7px}
-.flag-track{gap:7px}
-.flag-track img{width:23px;height:16px}
-.community-label{letter-spacing:1px;font-size:8px}
-#communityCount{font-size:18px}
-}
+
 .join-wrap{max-width:780px;margin:0 auto;background:#f5f7fa;border:1px solid #d8dee8;border-radius:14px;padding:22px}
 .join-wrap>p{line-height:1.6}
 .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
@@ -151,9 +180,11 @@ to{transform:translateX(0)}
 footer{background:var(--brown);color:#fff;padding:30px 6%;text-align:center}
 footer a{color:#D8DEE8;margin:0 8px}
 [dir=rtl]{text-align:right}
+
 @media(max-width:950px){
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
 @media(max-width:650px){
 .join-grid{grid-template-columns:1fr}
 .join-full{grid-column:auto}
@@ -174,8 +205,21 @@ section{padding:30px 5%}
 .modal-box{padding:14px}
 .modal-main{height:215px}
 }
+
+@media(max-width:520px){
+#communityBar{
+grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+gap:5px;
+padding:11px 7px;
+}
+.flag-group{gap:6px;padding-right:6px}
+.flag-track img{width:clamp(18px,5vw,23px);height:clamp(13px,3.5vw,16px)}
+.community-label{letter-spacing:.7px;font-size:8px}
+#communityCount{font-size:clamp(15px,4vw,18px)}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -196,18 +240,22 @@ section{padding:30px 5%}
 <!-- GLOBAL FLAG ANIMATION AND SUBSCRIBER COUNTER -->
 <div id="communityBar" aria-label="Global community subscriber count">
 
-<div class="flag-window left" aria-label="Sri Lanka, Saudi Arabia, UAE, Qatar and Kuwait flags">
+<div class="flag-window left">
 <div class="flag-track">
+<div class="flag-group">
 <img src="https://flagcdn.com/w80/lk.png" alt="Sri Lanka flag">
 <img src="https://flagcdn.com/w80/sa.png" alt="Saudi Arabia flag">
-<img src="https://flagcdn.com/w80/ae.png" alt="United Arab Emirates flag">
+<img src="https://flagcdn.com/w80/ae.png" alt="UAE flag">
 <img src="https://flagcdn.com/w80/qa.png" alt="Qatar flag">
 <img src="https://flagcdn.com/w80/kw.png" alt="Kuwait flag">
-<img src="https://flagcdn.com/w80/lk.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/sa.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/ae.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/qa.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/kw.png" alt="" aria-hidden="true">
+</div>
+<div class="flag-group" aria-hidden="true">
+<img src="https://flagcdn.com/w80/lk.png" alt="">
+<img src="https://flagcdn.com/w80/sa.png" alt="">
+<img src="https://flagcdn.com/w80/ae.png" alt="">
+<img src="https://flagcdn.com/w80/qa.png" alt="">
+<img src="https://flagcdn.com/w80/kw.png" alt="">
+</div>
 </div>
 </div>
 
@@ -216,18 +264,22 @@ section{padding:30px 5%}
 <span id="communityCount">123,488</span>
 </div>
 
-<div class="flag-window right" aria-label="United Kingdom, Russia, United States, Australia and Germany flags">
+<div class="flag-window right">
 <div class="flag-track">
+<div class="flag-group">
 <img src="https://flagcdn.com/w80/gb.png" alt="United Kingdom flag">
 <img src="https://flagcdn.com/w80/ru.png" alt="Russia flag">
 <img src="https://flagcdn.com/w80/us.png" alt="United States flag">
 <img src="https://flagcdn.com/w80/au.png" alt="Australia flag">
 <img src="https://flagcdn.com/w80/de.png" alt="Germany flag">
-<img src="https://flagcdn.com/w80/gb.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/ru.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/us.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/au.png" alt="" aria-hidden="true">
-<img src="https://flagcdn.com/w80/de.png" alt="" aria-hidden="true">
+</div>
+<div class="flag-group" aria-hidden="true">
+<img src="https://flagcdn.com/w80/gb.png" alt="">
+<img src="https://flagcdn.com/w80/ru.png" alt="">
+<img src="https://flagcdn.com/w80/us.png" alt="">
+<img src="https://flagcdn.com/w80/au.png" alt="">
+<img src="https://flagcdn.com/w80/de.png" alt="">
+</div>
 </div>
 </div>
 
@@ -259,13 +311,45 @@ section{padding:30px 5%}
 <div class="info-card" id="aboutText">CENTRAL EXPO brings premium tea, coffee and spices from Sri Lanka to Saudi Arabia.</div>
 </section>
 
+<!-- CONTACT US: TWO OFFICES -->
 <section id="contact">
-<h2 class="section-title" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h2>
+<h2 class="section-title" data-en="Contact Our Offices" data-ar="تواصل مع مكاتبنا">Contact Our Offices</h2>
+
 <div class="info-grid">
-<div class="info-card"><h3>WhatsApp</h3><p id="contactWhatsApp">+966557124062</p><a class="btn" id="contactButton" href="https://wa.me/966557124062">Chat on WhatsApp</a></div>
-<div class="info-card"><h3>Email</h3><p id="contactEmail">centralexpo@outlook.com</p></div>
-<div class="info-card"><h3>Location</h3><p id="contactLocation">Jeddah, Saudi Arabia</p></div>
-<div class="info-card"><h3>Delivery</h3><p id="contactDelivery">Pickup and delivery. Charges confirmed via WhatsApp.</p></div>
+
+<div class="info-card office-card">
+<h3>Sri Lanka – Head Office</h3>
+<p><strong>Company:</strong><br>Central Expo International (PVT) Limited</p>
+<p><strong>Address:</strong><br>Gampolawela, Gampola, Sri Lanka – 20500</p>
+<p><strong>Telephone:</strong><br>+94 81 490 6251</p>
+<p><strong>WhatsApp:</strong><br>+94 77 707 0898</p>
+<p><strong>Working Days:</strong><br>Monday – Friday</p>
+<p><strong>Working Hours:</strong><br>9:00 AM – 5:00 PM</p>
+<p><strong>Saturday & Sunday:</strong><br>Closed</p>
+<p><strong>Time Zone:</strong><br>Sri Lanka Time (UTC+5:30)</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gampolawela%2C+Gampola%2C+Sri+Lanka+20500" target="_blank" rel="noopener">View on Google Maps</a>
+</div>
+
+<div class="info-card office-card">
+<h3>Saudi Arabia – Office</h3>
+<p><strong>Company:</strong><br>CENTRAL EXPO</p>
+<p><strong>Address:</strong><br><span id="contactLocation">Jeddah, Saudi Arabia</span></p>
+<p><strong>WhatsApp:</strong><br><span id="contactWhatsApp">+966557124062</span></p>
+<a class="btn" id="contactButton" href="https://wa.me/966557124062" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<p><strong>Email:</strong><br><span id="contactEmail">centralexpo@outlook.com</span></p>
+<p><strong>Working Days:</strong><br>Sunday – Thursday</p>
+<p><strong>Working Hours:</strong><br>9:00 AM – 5:00 PM</p>
+<p><strong>Friday & Saturday:</strong><br>Closed</p>
+<p><strong>Time Zone:</strong><br>Saudi Arabia Time (UTC+3)</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jeddah%2C+Saudi+Arabia" target="_blank" rel="noopener">View on Google Maps</a>
+</div>
+
+</div>
+
+<div class="info-card" style="margin-top:16px">
+<h3>General Enquiries</h3>
+<p><strong>Email:</strong> centralexpo@outlook.com</p>
+<p><strong>Delivery:</strong> <span id="contactDelivery">Pickup and delivery. Charges confirmed via WhatsApp.</span></p>
 </div>
 </section>
 
@@ -491,7 +575,7 @@ const msg=language==="ar"?"مرحباً CENTRAL EXPO\nالمنتج: "+p.name+"\n
 window.open("https://wa.me/"+whatsappNumber()+"?text="+encodeURIComponent(msg),"_blank");
 }
 
-// JOIN US: public submissions are inserted as Approved by the Supabase table default.
+// JOIN US AND SUBSCRIBER COUNTER
 const COMMUNITY_DISPLAY_BASELINE=123488;
 
 async function submitJoinApplication(event){
@@ -547,7 +631,7 @@ if(!response.ok)throw new Error("Counter RPC not configured");
 const count=Number(await response.json())||0;
 counter.textContent=(COMMUNITY_DISPLAY_BASELINE+count).toLocaleString("en-US");
 }catch(error){
-console.warn("Community counter is using the requested starting display figure until SQL setup is complete.",error);
+console.warn("Community counter is using the starting display figure.",error);
 counter.textContent=COMMUNITY_DISPLAY_BASELINE.toLocaleString("en-US");
 }
 }
@@ -652,7 +736,7 @@ if(currentModalProduct)openProductDetails(currentModalProduct.id);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProductDetails();});
 $("year").textContent=new Date().getFullYear();
 
-/* Start the website data requests */
+/* START WEBSITE DATA REQUESTS */
 loadProducts();
 loadSettings();
 loadPages();
