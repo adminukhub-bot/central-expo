@@ -3,48 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CENTRAL EXPO INTERNATIONAL | Premium Sri Lankan Products</title>
+<title>CENTRAL EXPO INTERNATIONAL (PVT) LIMITED</title>
 <meta name="description" content="Premium Ceylon Tea, Coffee and Spices from Sri Lanka to Saudi Arabia.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --navy:#0B1F3A;
- --gold:#D6AD55;
- --cream:#F8F6F0;
+ --navy:#101D32;
+ --navy2:#172B45;
+ --gold:#C6A15B;
+ --gold-light:#E0C58E;
+ --ivory:#F4F0E7;
  --white:#fff;
- --dark:#171717;
- --muted:#777;
- --border:#e8e4da;
+ --dark:#20242B;
+ --muted:#777C84;
+ --border:#E5DED0;
+ --green:#168447;
+ --green-dark:#106B38;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:145px}
-body{margin:0;font-family:'Poppins','Cairo',sans-serif;background:var(--cream);color:var(--dark)}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;font-family:'Poppins','Cairo',sans-serif;background:var(--ivory);color:var(--dark)}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0002}
-.topbar{max-width:1200px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px;color:var(--gold)}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:white;font-weight:400}
-.global-count{text-align:center;min-width:125px}
-.global-count strong{display:block;color:var(--gold);font-size:22px;line-height:1.2}
-.global-count span{font-size:9px;letter-spacing:1.5px;color:#fff}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px #0003;border-bottom:2px solid var(--gold)}
+.topbar{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:17px;font-weight:800;letter-spacing:.5px;color:var(--gold-light);line-height:1.4;max-width:310px}
+.global-count{text-align:center;min-width:145px}
+.global-count strong{display:block;color:var(--gold-light);font-size:23px;line-height:1.2}
+.global-count span{font-size:9px;letter-spacing:1.4px;color:#fff}
 nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 nav a{font-size:12px;color:white}
-nav a:hover{color:var(--gold)}
-.header-actions{display:flex;gap:7px;align-items:center}
+nav a:hover{color:var(--gold-light)}
 .header-actions button{border:1px solid var(--gold);background:transparent;color:white;padding:8px 11px;border-radius:6px}
 .header-actions button:hover{background:var(--gold);color:var(--navy)}
-.hero{min-height:460px;background:linear-gradient(90deg,#07182ee8,#07182e70),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center;display:flex;align-items:center;color:white}
+.hero{min-height:460px;background:linear-gradient(90deg,#07182eeb,#07182e70),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center;display:flex;align-items:center;color:white}
 .hero-content{max-width:1200px;width:100%;margin:auto;padding:70px 25px}
 .hero h1{font-size:clamp(32px,5vw,55px);line-height:1.15;max-width:750px;margin:0 0 18px}
-.hero h1 span{color:var(--gold)}
+.hero h1 span{color:var(--gold-light)}
 .hero p{max-width:650px;line-height:1.8;color:#eee}
 .btn{display:inline-block;border:0;border-radius:6px;padding:12px 18px;background:var(--gold);color:var(--navy);font-weight:700;margin:5px 3px}
 .btn:hover{filter:brightness(1.08)}
 .btn-outline{background:transparent;border:1px solid var(--gold);color:white}
+.whatsapp-btn{background:var(--green)!important;border:1px solid var(--green)!important;color:white!important}
+.whatsapp-btn:hover{background:var(--green-dark)!important}
 .container{max-width:1200px;margin:auto;padding:55px 20px}
 .section-title{text-align:center;margin-bottom:30px}
 .section-title h2{color:var(--navy);font-size:30px;margin:0 0 8px}
@@ -53,7 +57,7 @@ nav a:hover{color:var(--gold)}
 .category-btn{padding:9px 17px;border:1px solid var(--navy);color:var(--navy);background:transparent;border-radius:25px}
 .category-btn.active,.category-btn:hover{background:var(--navy);color:white}
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.product-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #00008;display:flex;flex-direction:column}
+.product-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 7px 22px #172b4510;display:flex;flex-direction:column}
 .product-image{height:220px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .product-image img{width:100%;height:100%;object-fit:contain}
 .no-image{color:#aaa;font-size:13px}
@@ -64,7 +68,7 @@ nav a:hover{color:var(--gold)}
 .product-actions{padding:0 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .product-actions button{width:100%;margin:0;font-size:12px;padding:10px 5px}
 .product-actions .primary-action{grid-column:1/-1}
-.wholesale-tag{display:inline-block;background:#f5ead0;color:#765619;padding:5px 9px;border-radius:4px;font-size:11px;font-weight:700}
+.wholesale-tag{display:inline-block;background:#F1E6D1;color:#765619;padding:5px 9px;border-radius:4px;font-size:11px;font-weight:700}
 .about{background:white}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
 .about h2{color:var(--navy);font-size:30px}
@@ -80,14 +84,14 @@ nav a:hover{color:var(--gold)}
 .member-count{text-align:center;padding:25px}
 .member-count strong{display:block;font-size:48px;color:var(--gold)}
 .member-count span{font-size:14px;font-weight:700;color:var(--navy);letter-spacing:2px}
-.form-card{max-width:650px;margin:20px auto;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:25px}
+.form-card{max-width:650px;margin:20px auto;background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:25px}
 .form-card h3{color:var(--navy);margin-top:0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-card input,.form-card textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;background:white;margin:5px 0}
 .form-card textarea{min-height:85px;resize:vertical}
 .form-card button{width:100%}
 .form-note{font-size:12px;color:var(--muted);line-height:1.6}
-.auth-section{background:#f0eee8}
+.auth-section{background:#EEE9DE}
 .auth-card{max-width:520px;margin:auto;background:white;padding:25px;border-radius:12px;border:1px solid var(--border)}
 .auth-card h2{color:var(--navy);margin-top:0}
 .auth-card input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:6px}
@@ -96,22 +100,28 @@ nav a:hover{color:var(--gold)}
 .auth-switch a{color:#87651d;text-decoration:underline;cursor:pointer}
 .auth-message{font-size:13px;line-height:1.6;margin-top:10px}
 .contact{background:var(--navy);color:white}
-.contact .section-title h2{color:var(--gold)}
+.contact .section-title h2{color:var(--gold-light)}
 .contact .section-title p{color:#ddd}
 .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .office-card{padding:25px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff09}
-.office-number{color:var(--gold);font-size:13px;letter-spacing:2px}
+.office-number{color:var(--gold-light);font-size:13px;letter-spacing:2px}
 .office-card h3{color:white;font-size:21px;margin:8px 0}
 .office-card p{color:#ddd;font-size:14px;line-height:1.9}
-.office-card a{color:var(--gold)}
+.office-card a{color:var(--gold-light)}
 .socials{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:15px 0}
-.socials a{color:var(--gold)}
-footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-size:13px}
+.socials a{color:var(--gold-light)}
+footer{background:#091526;color:white;text-align:center;padding:25px 15px;font-size:13px}
 .cart-float{position:fixed;right:20px;bottom:20px;z-index:150;background:var(--gold);color:var(--navy);border:0;border-radius:50px;padding:14px 20px;font-weight:700;box-shadow:0 4px 15px #0003}
-.cart-panel{position:fixed;right:15px;bottom:85px;width:min(380px,calc(100% - 30px));max-height:70vh;overflow:auto;background:white;z-index:160;padding:20px;border-radius:12px;box-shadow:0 5px 30px #0004;display:none}
+.cart-panel{position:fixed;right:15px;bottom:85px;width:min(400px,calc(100% - 30px));max-height:78vh;overflow:auto;background:white;z-index:160;padding:20px;border-radius:12px;box-shadow:0 5px 30px #0004;display:none}
 .cart-panel.open{display:block}
 .cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
-.cart-line button{border:0;background:#eee;border-radius:5px}
+.cart-line button{border:0;background:#eee;border-radius:5px;padding:5px 8px}
+.checkout-fields{margin-top:18px;border-top:1px solid var(--border);padding-top:12px}
+.checkout-fields h4{color:var(--navy);margin:5px 0 10px}
+.checkout-fields label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-top:8px}
+.checkout-fields input,.checkout-fields textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:6px;margin-top:4px}
+.checkout-fields textarea{min-height:65px;resize:vertical}
+.checkout-fields .btn{width:100%;margin:12px 0 0}
 .status{text-align:center;color:var(--muted);padding:30px}
 .custom-page{background:white;padding:35px 20px}
 .custom-page section{max-width:1100px;margin:0 auto;padding:25px 0}
@@ -126,6 +136,7 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
 [dir="rtl"] .office-card{text-align:right}
 @media(max-width:760px){
  .topbar{justify-content:center}
+ .logo{text-align:center;font-size:15px;max-width:100%}
  .global-count{order:3;width:100%}
  nav{justify-content:center;gap:11px}
  .hero{min-height:390px}
@@ -137,16 +148,13 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
 </head>
 
 <body>
-
 <header>
  <div class="topbar">
-  <a href="#home" class="logo" id="brandLogo">CENTRAL EXPO<small>INTERNATIONAL</small></a>
-
+  <a href="#home" class="logo" id="brandLogo">CENTRAL EXPO INTERNATIONAL (PVT) LIMITED</a>
   <div class="global-count">
-   <strong id="globalUserCount">1,431</strong>
+   <strong id="globalUserCount">128,391</strong>
    <span data-en="GLOBAL REGISTERED USERS" data-ar="المستخدمون المسجلون عالمياً">GLOBAL REGISTERED USERS</span>
   </div>
-
   <nav>
    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
    <a href="#products" data-en="Products" data-ar="المنتجات">Products</a>
@@ -155,7 +163,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
    <a href="#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a>
    <a href="#account" data-en="Account" data-ar="الحساب">Account</a>
   </nav>
-
   <div class="header-actions">
    <button onclick="toggleLanguage()">العربية / EN</button>
   </div>
@@ -177,7 +184,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
   <h2 data-en="Our Premium Products" data-ar="منتجاتنا المميزة">Our Premium Products</h2>
   <p data-en="Discover the authentic taste of Sri Lanka" data-ar="اكتشف المذاق الأصيل لسريلانكا">Discover the authentic taste of Sri Lanka</p>
  </div>
-
  <div class="categories">
   <button class="category-btn active" onclick="filterProducts('All',this)">All</button>
   <button class="category-btn" onclick="filterProducts('Tea',this)">Tea</button>
@@ -186,7 +192,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
   <button class="category-btn" onclick="filterProducts('Other Products',this)">Other Products</button>
   <button class="category-btn" onclick="filterProducts('Wholesale Only',this)">Wholesale Only</button>
  </div>
-
  <div id="productStatus" class="status">Loading products...</div>
  <div class="products-grid" id="productsGrid"></div>
 </section>
@@ -201,7 +206,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
    </div>
    <div class="about-image">CEYLON QUALITY<br>SRI LANKA TO SAUDI ARABIA</div>
   </div>
-
   <div class="features">
    <div class="feature">
     <h3 data-en="Quality Products" data-ar="منتجات عالية الجودة">Quality Products</h3>
@@ -226,12 +230,10 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
   <div class="join-banner">
    <h2 data-en="Join Our Global Business Network" data-ar="انضم إلى شبكة أعمالنا العالمية">Join Our Global Business Network</h2>
   </div>
-
   <div class="member-count">
    <strong id="memberCount">271</strong>
    <span data-en="OUR GLOBAL MEMBERS" data-ar="أعضاؤنا حول العالم">OUR GLOBAL MEMBERS</span>
   </div>
-
   <div class="form-card">
    <h3 data-en="Become a Member" data-ar="كن عضواً">Become a Member</h3>
    <form id="joinForm">
@@ -285,7 +287,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
    <h2 data-en="Our Offices" data-ar="مكاتبنا">Our Offices</h2>
    <p data-en="Contact CENTRAL EXPO INTERNATIONAL" data-ar="تواصل مع سنترال إكسبو الدولية">Contact CENTRAL EXPO INTERNATIONAL</p>
   </div>
-
   <div class="office-grid">
    <div class="office-card">
     <div class="office-number">01 — SRI LANKA OFFICE</div>
@@ -297,7 +298,6 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
     </p>
     <a href="https://www.google.com/maps/search/?api=1&query=Kandy+Road+Gampola+20500" target="_blank" rel="noopener">View Map ↗</a>
    </div>
-
    <div class="office-card">
     <div class="office-number">02 — SAUDI REPRESENTATIVE OFFICE</div>
     <h3>JEDDAH, SAUDI ARABIA</h3>
@@ -309,9 +309,8 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
     <a href="https://www.google.com/maps/search/?api=1&query=Jeddah+Saudi+Arabia" target="_blank" rel="noopener">View Map ↗</a>
    </div>
   </div>
-
   <div style="text-align:center;margin-top:25px">
-   <a class="btn" id="contactWhatsAppLink" href="https://wa.me/966557124062" target="_blank" rel="noopener">WhatsApp Us</a>
+   <a class="btn whatsapp-btn" id="contactWhatsAppLink" href="https://wa.me/966557124062" target="_blank" rel="noopener">WhatsApp Us</a>
    <a class="btn btn-outline" href="mailto:Centralexpo@outlook.com">Email Us</a>
   </div>
  </div>
@@ -319,7 +318,7 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
 </main>
 
 <footer>
- <div id="footerBrand">CENTRAL EXPO INTERNATIONAL</div>
+ <div id="footerBrand">CENTRAL EXPO INTERNATIONAL (PVT) LIMITED</div>
  <p>Premium Products from Sri Lanka</p>
  <div class="socials">
   <a href="#" target="_blank" rel="noopener">Facebook</a>
@@ -330,9 +329,7 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
  <p>© <span id="year"></span> CENTRAL EXPO INTERNATIONAL. All rights reserved.</p>
 </footer>
 
-<button class="cart-float" onclick="toggleCart()">
- Cart (<span id="cartCount">0</span>)
-</button>
+<button class="cart-float" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
 
 <div class="cart-panel" id="cartPanel">
  <div style="display:flex;justify-content:space-between;align-items:center">
@@ -341,7 +338,19 @@ footer{background:#071426;color:white;text-align:center;padding:25px 15px;font-s
  </div>
  <div id="cartItems"></div>
  <h3 id="cartTotal">Total: SAR 0</h3>
- <button class="btn" style="width:100%" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+
+ <div class="checkout-fields">
+  <h4>Delivery Details</h4>
+  <label for="checkoutName">Name *</label>
+  <input id="checkoutName" type="text" autocomplete="name" placeholder="Your full name" required>
+  <label for="checkoutPhone">Contact Number *</label>
+  <input id="checkoutPhone" type="tel" autocomplete="tel" placeholder="Your contact number" required>
+  <label for="checkoutAddress">Delivery Address *</label>
+  <textarea id="checkoutAddress" autocomplete="street-address" placeholder="Full delivery address" required></textarea>
+  <label for="checkoutRemarks">Remarks</label>
+  <textarea id="checkoutRemarks" placeholder="Any additional instructions"></textarea>
+  <button class="btn whatsapp-btn" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+ </div>
 </div>
 
 <script>
@@ -420,10 +429,9 @@ async function loadSettings(){
 
  if(siteSettings.whatsapp)whatsappNumber=siteSettings.whatsapp;
 
- const brand=siteSettings.brand || "CENTRAL EXPO";
- document.getElementById("brandLogo").innerHTML =
-  escapeHTML(brand)+"<small>INTERNATIONAL</small>";
- document.getElementById("footerBrand").textContent=brand+" INTERNATIONAL";
+ const brand="CENTRAL EXPO INTERNATIONAL (PVT) LIMITED";
+ document.getElementById("brandLogo").textContent=brand;
+ document.getElementById("footerBrand").textContent=brand;
 
  if(siteSettings.headline_en){
   document.getElementById("heroTitle").textContent=siteSettings.headline_en;
@@ -434,7 +442,7 @@ async function loadSettings(){
  }
  if(siteSettings.banner_url){
   document.querySelector(".hero").style.backgroundImage =
-   `linear-gradient(90deg,#07182ee8,#07182e70),url("${siteSettings.banner_url}")`;
+   `linear-gradient(90deg,#07182eeb,#07182e70),url("${siteSettings.banner_url}")`;
  }
  document.getElementById("contactWhatsAppLink").href =
   whatsappLink("Hello CENTRAL EXPO, I would like to make an enquiry.");
@@ -442,7 +450,7 @@ async function loadSettings(){
  applyLanguage();
 }
 
-/* PRODUCTS — existing products table and fields are kept unchanged */
+/* PRODUCTS — existing table and product records are not modified */
 async function loadProducts(){
  const status=document.getElementById("productStatus");
  status.textContent="Loading products...";
@@ -558,8 +566,7 @@ function renderProducts(){
   }
 
   const wa=document.createElement("button");
-  wa.className="btn btn-outline";
-  wa.style.color="var(--navy)";
+  wa.className="btn whatsapp-btn";
   wa.textContent="WhatsApp";
   wa.onclick=()=>productWhatsApp(p);
 
@@ -666,11 +673,30 @@ function toggleCart(){
 }
 
 function checkoutWhatsApp(){
- if(!cart.length){alert("Your cart is empty.");return;}
+ if(!cart.length){
+  alert("Your cart is empty.");
+  return;
+ }
 
- let message="Hello CENTRAL EXPO INTERNATIONAL,\nI would like to place an order:\n\n";
+ const name=document.getElementById("checkoutName").value.trim();
+ const phone=document.getElementById("checkoutPhone").value.trim();
+ const address=document.getElementById("checkoutAddress").value.trim();
+ const remarks=document.getElementById("checkoutRemarks").value.trim();
+
+ if(!name || !phone || !address){
+  alert("Please enter your name, contact number and delivery address.");
+  return;
+ }
+
+ let message="Hello CENTRAL EXPO INTERNATIONAL,\nI would like to place an order.\n\n";
+ message+="CUSTOMER DETAILS\n";
+ message+="Name: "+name+"\n";
+ message+="Contact Number: "+phone+"\n";
+ message+="Delivery Address: "+address+"\n";
+ message+="Remarks: "+(remarks || "None")+"\n\n";
+ message+="ORDER DETAILS\n";
+
  let total=0;
-
  cart.forEach(item=>{
   const subtotal=Number(item.price || 0)*item.quantity;
   total+=subtotal;
@@ -678,6 +704,7 @@ function checkoutWhatsApp(){
  });
 
  message+="\nTotal: SAR "+total.toFixed(2)+"\n\nPlease confirm my order.";
+
  window.open(whatsappLink(message),"_blank","noopener");
 }
 
@@ -726,10 +753,10 @@ async function submitAuth(){
    });
    if(error)throw error;
 
-   if(data.session){
-    showMessage("authMessage","Your account has been created successfully.");
-   }else{
-    showMessage("authMessage","Registration received. Please check your email to verify your account.");
+   if(data.user){
+    showMessage("authMessage",data.session
+     ?"Your account has been created successfully."
+     :"Registration received. Please check your email to verify your account.");
    }
   }else{
    const {error}=await db.auth.signInWithPassword({email,password});
@@ -908,7 +935,7 @@ async function loadCustomPages(){
     link.href=whatsappLink("Hello CENTRAL EXPO, I would like more information.");
     link.target="_blank";
     link.rel="noopener";
-    link.className="btn";
+    link.className="btn whatsapp-btn";
     link.textContent=currentLanguage==="ar"?"تواصل معنا":"Contact Us";
     block.appendChild(link);
    }
@@ -945,7 +972,10 @@ async function startWebsite(){
 
  db.auth.onAuthStateChange((_event,session)=>{
   updateAuthDisplay(session);
-  loadCounters();
+  /* Refresh display only. Registration count is incremented by the database trigger. */
+  if(_event==="SIGNED_IN" || _event==="SIGNED_OUT"){
+   loadCounters();
+  }
  });
 }
 
